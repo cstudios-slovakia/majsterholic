@@ -1,0 +1,173 @@
+// ==========================================================================
+// Minimalist Swiss Grid & Tactile Soft-Noise Section Architecture
+// ==========================================================================
+
+/* Global Soft Architectural Grain Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  width: ~"min(100% - 2 * var(--gut), var(--max-w))";
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--border-grid);
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(214, 201, 202, 0.04) 0%, transparent 75%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 180px 180px;
+  color: var(--text-primary);
+  padding-block: var(--s-9);
+
+  /* Pantone PMS 7632 C (#D6C9CA) Purplish Section (02 Pricing) */
+  &--mauve {
+    background-color: var(--bg-mauve);
+    background-image:
+      radial-gradient(ellipse 85% 65% at 25% 10%, rgba(255, 255, 255, 0.24) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 180px 180px;
+    color: var(--text-inverse);
+    border-bottom-color: var(--border-mauve);
+
+    .section-label {
+      color: var(--text-muted-light);
+    }
+  }
+
+  /* Soft Architectural White Section (04 Gallery) + Barely Visible Seamless MH Logo Pattern */
+  &--white {
+    overflow: hidden;
+    background-color: var(--bg-white);
+    background-image:
+      radial-gradient(ellipse 85% 65% at 75% 10%, rgba(214, 201, 202, 0.22) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 180px 180px;
+    color: var(--text-inverse);
+    border-bottom-color: var(--border-white);
+
+    /* Barely visible seamless MH monogram line-pattern where inter-logo gap == internal block gap (14 units on 420x337 -> tile 434x351) */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -80px 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='434' height='351' viewBox='0 0 434 351'%3E%3Cpath fill='%23141313' d='M0 0H246V337H173V62H159V337H86V62H72V337H0V0ZM260 0H333V137H347V0H420V337H347V200H333V337H260V0Z'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 74px 60px;
+      background-position: 0 var(--pattern-y, 0px);
+      will-change: transform;
+    }
+
+    .section-label,
+    .muted {
+      color: var(--text-muted-light);
+    }
+  }
+
+  /* Dark Reviews Section (03 Google & Bookio Reviews) */
+  &--reviews {
+    background-color: var(--bg-reviews);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(214, 201, 202, 0.05) 0%, transparent 75%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 180px 180px;
+  }
+
+  /* Deep Matte Carbon Section (Footer) */
+  &--dark {
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(214, 201, 202, 0.035) 0%, transparent 75%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 180px 180px;
+    border-bottom-color: var(--border-dark);
+  }
+}
+
+/* 12-Column Swiss Grid */
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-6);
+  row-gap: var(--s-6);
+  width: 100%;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+/* Column Spans (Desktop 1024px+) */
+.span-1  { grid-column: span 1; }
+.span-2  { grid-column: span 2; }
+.span-3  { grid-column: span 3; }
+.span-4  { grid-column: span 4; }
+.span-5  { grid-column: span 5; }
+.span-6  { grid-column: span 6; }
+.span-7  { grid-column: span 7; }
+.span-8  { grid-column: span 8; }
+.span-9  { grid-column: span 9; }
+.span-10 { grid-column: span 10; }
+.span-11 { grid-column: span 11; }
+.span-12 { grid-column: span 12; }
+
+/* Minimal Section Index Label */
+.section-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-mauve);
+  margin-bottom: var(--s-3);
+}
+
+/* Tablet Breakpoint (< 1024px) */
+@media (max-width: 1023px) {
+  .section {
+    padding-block: var(--s-8);
+  }
+
+  .span-md-12 {
+    grid-column: span 12 !important;
+  }
+
+  .span-md-6 {
+    grid-column: span 6 !important;
+  }
+}
+
+/* Mobile Breakpoint (< 640px) */
+@media (max-width: 639px) {
+  .section {
+    padding-block: var(--s-7);
+  }
+
+  .swiss-grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--s-5);
+  }
+
+  .span-1, .span-2, .span-3, .span-4, .span-5, .span-6,
+  .span-7, .span-8, .span-9, .span-10, .span-11, .span-12 {
+    grid-column: 1 / -1 !important;
+  }
+}

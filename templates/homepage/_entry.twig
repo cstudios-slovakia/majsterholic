@@ -1,0 +1,1006 @@
+{# ============================================================================
+   Majster Holič — Craft CMS 5 Homepage Single Template (templates/homepage/_entry.twig)
+   Supports Multi-Site:
+     - SK: default (/)
+     - EN: enMajsterholic (/en)
+   ============================================================================ #}
+{% set entry = entry ?? homepage ?? craft.entries().section('homepage').status(null).one() %}
+{% set currentLang = (currentSite is defined and currentSite.language[:2] == 'en') ? 'en' : 'sk' %}
+{% set siteName = (settings is defined and settings and settings.siteName) ? settings.siteName : 'Majster Holič' %}
+
+{# Multi-site URLs for SK / EN switcher #}
+{% set skSite = craft.app.sites.getSiteByHandle('default') %}
+{% set enSite = craft.app.sites.getSiteByHandle('enMajsterholic') %}
+{% set skUrl = skSite ? siteUrl('', [], null, skSite.id) : '/' %}
+{% set enUrl = enSite ? siteUrl('', [], null, enSite.id) : '/en' %}
+
+{# 00 — Hero Fields: title (Nadpis), heroImage (Rozostrený obrázok na pozadí), intro (Intro text) #}
+{% set rawTitle = (entry and entry.title) ? entry.title|trim : '' %}
+{% set heroHeading = (rawTitle and rawTitle not in ['Domovská Stránka', 'Homepage']) ? rawTitle : 'MAJSTER HOLIČ' %}
+
+{% set heroAsset = (entry and entry.heroImage is defined) ? entry.heroImage.one() : null %}
+{% set heroImageUrl = heroAsset ? heroAsset.url : '/assets/img/hero-studio.webp' %}
+{% set heroImageWidth = (heroAsset and heroAsset.width) ? heroAsset.width : 1600 %}
+{% set heroImageHeight = (heroAsset and heroAsset.height) ? heroAsset.height : 1063 %}
+
+{% set defaultIntro = currentLang == 'en'
+  ? 'Jakub “Kuco” Kucek. Over a decade of barbering craft, precise cuts, and a personal approach.'
+  : 'Jakub „Kuco“ Kucek. Viac ako desať rokov remesla, precízny strih a osobný prístup.'
+%}
+{% set heroIntro = (entry and entry.intro) ? entry.intro : defaultIntro %}
+
+{# 01 — O mne Fields: quote (Citát), aboutText (O mne text — CKEditor) #}
+{% set defaultQuote = currentLang == 'en'
+  ? '“You recognize a great haircut by the details that need no explanation — and by the atmosphere you gladly return to.”'
+  : '„Dobrý strih spoznáš podľa detailov, pri ktorých netreba nič vysvetľovať — a podľa atmosféry, do ktorej sa rád vraciaš.“'
+%}
+{% set aboutQuote = (entry and entry.quote) ? entry.quote : defaultQuote %}
+{% set hasAboutText = entry and entry.aboutText is defined and (entry.aboutText|striptags|trim is not empty) %}
+
+{# 02 — Cenník Fields: priceMatrix (Matrix -> Služba: title, price, bookioLink) #}
+{% set cmsServices = [] %}
+{% if entry and entry.priceMatrix is defined %}
+  {% for item in entry.priceMatrix.all() %}
+    {% set rawPrice = item.price ?? 0 %}
+    {% set formattedPrice = (rawPrice == rawPrice|round(0, 'floor'))
+      ? (rawPrice|number_format(0, ',', ' ') ~ ' €')
+      : (rawPrice|number_format(2, ',', ' ') ~ ' €')
+    %}
+    {% set itemBookioUrl = '' %}
+    {% if item.bookioLink is defined and item.bookioLink %}
+      {% set itemBookioUrl = item.bookioLink.url is defined ? (item.bookioLink.url ?? '') : (item.bookioLink ~ '') %}
+    {% endif %}
+    {% set cmsServices = cmsServices|merge([{
+      id: 'service-' ~ loop.index,
+      num: '%02d'|format(loop.index),
+      title: item.title,
+      price: formattedPrice,
+      bookioLink: itemBookioUrl
+    }]) %}
+  {% endfor %}
+{% endif %}
+
+{# 04 — Galéria Fields: galleryIntro (CKEditor), gallery (Assets) #}
+{% set hasGalleryIntro = entry and entry.galleryIntro is defined and (entry.galleryIntro|striptags|trim is not empty) %}
+{% set galleryAssets = (entry and entry.gallery is defined) ? entry.gallery.all() : [] %}
+{% set cmsGallery = [] %}
+{% if galleryAssets|length %}
+  {% set totalPhotos = galleryAssets|length %}
+  {% for asset in galleryAssets %}
+    {% set cmsGallery = cmsGallery|merge([{
+      src: asset.url,
+      alt: asset.alt ?: (asset.title ?: siteName),
+      num: '%02d / %02d'|format(loop.index, totalPhotos),
+      width: asset.width ?: 1200,
+      height: asset.height ?: 900
+    }]) %}
+  {% endfor %}
+{% else %}
+  {% set cmsGallery = [
+    {
+      src: '/assets/img/gallery-01.webp',
+      alt: currentLang == 'en' ? 'Interior of Majster Holič barbershop at Palisády 23 in Bratislava' : 'Interiér barbershopu Majster Holič na Palisádach 23 v Bratislave',
+      num: '01 / 05',
+      width: 1400,
+      height: 960
+    },
+    {
+      src: '/assets/img/gallery-02.webp',
+      alt: currentLang == 'en' ? 'Barber chair and studio space at Majster Holič' : 'Pracovné kreslo a priestor Majster Holič',
+      num: '02 / 05',
+      width: 1000,
+      height: 750
+    },
+    {
+      src: '/assets/img/gallery-03.webp',
+      alt: currentLang == 'en' ? 'Close-up of professional barbering tools at Majster Holič' : 'Detail profesionálnych nástrojov v barbershope Majster Holič',
+      num: '03 / 05',
+      width: 1000,
+      height: 1000
+    },
+    {
+      src: '/assets/img/gallery-04.webp',
+      alt: currentLang == 'en' ? 'Precision haircut and detailing at Majster Holič' : 'Precízna práca a detail strihu v Majster Holič',
+      num: '04 / 05',
+      width: 1000,
+      height: 1000
+    },
+    {
+      src: '/assets/img/gallery-05.webp',
+      alt: currentLang == 'en' ? 'Atmosphere of Majster Holič barbershop in Bratislava' : 'Celková atmosféra barbershopu Majster Holič v Bratislave',
+      num: '05 / 05',
+      width: 1000,
+      height: 1000
+    }
+  ] %}
+{% endif %}
+
+{# 05 — Kde nás nájdeš Fields: mapText (CKEditor), googleMapsURL (Link) #}
+{% set hasMapText = entry and entry.mapText is defined and (entry.mapText|striptags|trim is not empty) %}
+{% set defaultMapsUrl = 'https://www.google.com/maps/search/?api=1&query=Palis%C3%A1dy+23%2C+811+06+Bratislava' %}
+{% set googleMapsHref = defaultMapsUrl %}
+{% if entry and entry.googleMapsURL is defined and entry.googleMapsURL %}
+  {% set candidateUrl = entry.googleMapsURL.url is defined ? entry.googleMapsURL.url : (entry.googleMapsURL ~ '') %}
+  {% if candidateUrl|trim is not empty %}
+    {% set googleMapsHref = candidateUrl|trim %}
+  {% endif %}
+{% endif %}
+
+{# Fallback primary Bookio URL from first service that has one #}
+{% set fallbackBookioUrl = '' %}
+{% for s in cmsServices %}
+  {% if not fallbackBookioUrl and s.bookioLink %}
+    {% set fallbackBookioUrl = s.bookioLink %}
+  {% endif %}
+{% endfor %}
+<!DOCTYPE html>
+<html lang="{{ currentLang }}" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  {# Ether SEO Field / Fallback Meta Tags #}
+  {% set seoTitle = (entry and entry.seo is defined and entry.seo and entry.seo.title)
+    ? entry.seo.title
+    : (currentLang == 'en'
+      ? (siteName ~ ' — Jakub “Kuco” Kucek | Barbershop Palisády 23, Bratislava')
+      : (siteName ~ ' — Jakub „Kuco“ Kucek | Barbershop Palisády 23, Bratislava'))
+  %}
+  {% set seoDesc = (entry and entry.seo is defined and entry.seo and entry.seo.description)
+    ? entry.seo.description
+    : (currentLang == 'en'
+      ? 'Majster Holič Barbershop at Palisády 23 in Bratislava (opposite Milan Hodža School). Master barber Jakub “Kuco” Kucek — over 10 years of craft. Haircut 35 €, Combo 40 €, Beard Trim 25 €.'
+      : 'Barbershop Majster Holič na Palisádach 23 v Bratislave (oproti škole Milana Hodžu). Jakub „Kuco“ Kucek — viac ako 10 rokov remesla. Strih 35 €, Kombo 40 €, Úprava brady 25 €.')
+  %}
+  {% set seoKeywords = currentLang == 'en'
+    ? 'barbershop Bratislava, Majster Holič, Jakub Kucek, Kuco barber, mens haircut Bratislava, Palisady 23 barbershop, beard trim Bratislava, skin fade Bratislava, English speaking barber Bratislava, Bookio barber Bratislava'
+    : 'barbershop Bratislava, Majster Holič, Jakub Kucek, Kuco barber, pánske holičstvo Bratislava, Palisády 23 barbershop, strih vlasov Bratislava, úprava brady Bratislava, pánsky strih Staré Mesto, Bookio barber Bratislava'
+  %}
+  {% set canonicalUrl = currentLang == 'en' ? enUrl : skUrl %}
+  {% set ogImageUrl = siteUrl('assets/img/og-majsterholic.jpg', [], null, skSite ? skSite.id : null) %}
+
+  <title>{{ seoTitle }}</title>
+  <meta name="description" content="{{ seoDesc }}">
+  <meta name="keywords" content="{{ seoKeywords }}">
+  <meta name="author" content="Jakub „Kuco“ Kucek — Majster Holič">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <!-- Local Geo SEO Meta Tags (Palisády 23, Bratislava) -->
+  <meta name="geo.region" content="SK-BL">
+  <meta name="geo.placename" content="Bratislava, Staré Mesto">
+  <meta name="geo.position" content="48.14865;17.10185">
+  <meta name="ICBM" content="48.14865, 17.10185">
+
+  <!-- Canonical, Hreflang & AI-SEO Machine-Readable Discovery Links -->
+  <link rel="canonical" href="{{ canonicalUrl }}">
+  <link rel="alternate" hreflang="sk" href="{{ skUrl }}">
+  <link rel="alternate" hreflang="en" href="{{ enUrl }}">
+  <link rel="alternate" hreflang="x-default" href="{{ skUrl }}">
+  <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Majster Holič — Complete AI Knowledge Base (Markdown)">
+
+  <!-- Open Graph & Social Sharing (1200x630 Custom OG Card) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  <meta property="og:locale" content="{{ currentLang == 'en' ? 'en_US' : 'sk_SK' }}">
+  <meta property="og:locale:alternate" content="{{ currentLang == 'en' ? 'sk_SK' : 'en_US' }}">
+  <meta property="og:site_name" content="{{ siteName }}">
+  <meta property="og:title" content="{{ seoTitle }}">
+  <meta property="og:description" content="{{ seoDesc }}">
+  <meta property="og:image" content="{{ ogImageUrl }}">
+  <meta property="og:image:secure_url" content="{{ ogImageUrl }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ seoTitle }}">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seoTitle }}">
+  <meta name="twitter:description" content="{{ seoDesc }}">
+  <meta name="twitter:image" content="{{ ogImageUrl }}">
+  <meta name="twitter:image:alt" content="{{ seoTitle }}">
+
+  <meta name="theme-color" content="#171615">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Archivo Variable (wdth 100..115, wght 400..900) & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..115,400..900;1,100..115,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS for Location Map (#kde-nas-najdes) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Compiled Less Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <!-- Hydrate Alpine.js with Craft CMS Matrix & Gallery Data -->
+  <script>
+    window.MH_CMS_DATA = {
+      siteLang: {{ currentLang|json_encode|raw }},
+      skUrl: {{ skUrl|json_encode|raw }},
+      enUrl: {{ enUrl|json_encode|raw }},
+      hasCmsContent: {{ (entry is not null)|json_encode|raw }},
+      services: {{ cmsServices|json_encode|raw }},
+      gallery: {{ cmsGallery|json_encode|raw }}
+    };
+  </script>
+
+  <!-- Schema.org @graph Structured Data (BarberShop + Person + OfferCatalog + AggregateRating + Reviews + WebSite) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["BarberShop", "HairSalon", "LocalBusiness"],
+        "@id": "https://majsterholic.sk/#barbershop",
+        "name": {{ siteName|json_encode|raw }},
+        "alternateName": ["Kuco — Majster Holič", "Majster Holič Bratislava"],
+        "description": {{ seoDesc|json_encode|raw }},
+        "slogan": {{ aboutQuote|json_encode|raw }},
+        "url": "https://majsterholic.sk/",
+        "telephone": "+421911712525",
+        "priceRange": "25 € - 40 €",
+        "currenciesAccepted": "EUR",
+        "paymentAccepted": "Cash, Credit Card",
+        "image": [
+          {{ ogImageUrl|json_encode|raw }},
+          {{ siteUrl('assets/img/kuco-cutout.webp', [], null, skSite ? skSite.id : null)|json_encode|raw }}
+        ],
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ siteUrl('assets/img/logo-mh-badge.svg', [], null, skSite ? skSite.id : null)|json_encode|raw }}
+        },
+        "founder": {
+          "@type": "Person",
+          "@id": "https://majsterholic.sk/#jakub-kucek",
+          "name": "Jakub Kucek",
+          "alternateName": "Kuco",
+          "jobTitle": "Master Barber & Founder",
+          "description": "Zakladateľ barbershopu Majster Holič v Bratislave s viac ako 10-ročnou praxou, patriaci k prvej generácii moderných barberov na Slovensku.",
+          "knowsAbout": [
+            "Men's Haircuts",
+            "Skin Fade",
+            "Beard Grooming & Shaping",
+            "Classic Barbering"
+          ],
+          "sameAs": [
+            "https://www.instagram.com/kuco_majsterholic/"
+          ]
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Palisády 23",
+          "addressLocality": "Bratislava",
+          "addressRegion": "Bratislavský kraj",
+          "postalCode": "811 06",
+          "addressCountry": "SK"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 48.14865,
+          "longitude": 17.10185
+        },
+        "hasMap": {{ googleMapsHref|json_encode|raw }},
+        "areaServed": {
+          "@type": "City",
+          "name": "Bratislava"
+        },
+        "knowsLanguage": ["sk", "en"],
+        "sameAs": [
+          "https://www.instagram.com/kuco_majsterholic/"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": {{ (currentLang == 'en' ? 'Barber Services — Majster Holič' : 'Cenník služieb — Majster Holič')|json_encode|raw }},
+          "itemListElement": [
+            {% if entry and entry.priceMatrix is defined and entry.priceMatrix.count() %}
+              {% for item in entry.priceMatrix.all() %}
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": {{ item.title|json_encode|raw }},
+                  "provider": { "@id": "https://majsterholic.sk/#barbershop" }
+                },
+                "price": {{ (item.price ?? 0)|json_encode|raw }},
+                "priceCurrency": "EUR",
+                "availability": "https://schema.org/InStock",
+                "url": "https://majsterholic.sk/#cennik"
+              }{% if not loop.last %},{% endif %}
+              {% endfor %}
+            {% else %}
+              {
+                "@type": "Offer",
+                "itemOffered": { "@type": "Service", "name": "Strih / Haircut" },
+                "price": 35,
+                "priceCurrency": "EUR"
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": { "@type": "Service", "name": "Strih + brada (kombo) / Haircut + Beard (Combo)" },
+                "price": 40,
+                "priceCurrency": "EUR"
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": { "@type": "Service", "name": "Úprava brady / Beard Trim" },
+                "price": 25,
+                "priceCurrency": "EUR"
+              }
+            {% endif %}
+          ]
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "bestRating": "5",
+          "worstRating": "1",
+          "reviewCount": "6"
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Martin K." },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Ku Kucovi chodím už niekoľko rokov. Vždy presný strih, žiadne ponáhľanie a výborná atmosféra na Palisádach."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Tomáš V." },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Profesionálny prístup a zmysel pre detail. Strih drží tvar aj po týždňoch. Najlepší barbershop v Bratislave."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Marek D." },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Skvelá komunikácia, čistý priestor oproti Hodžovej škole a precízna práca s bradou. Odchádzal som maximálne spokojný."
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://majsterholic.sk/#website",
+        "url": "https://majsterholic.sk/",
+        "name": {{ siteName|json_encode|raw }},
+        "publisher": { "@id": "https://majsterholic.sk/#barbershop" },
+        "inLanguage": ["sk-SK", "en-US"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": {{ (canonicalUrl ~ '#webpage')|json_encode|raw }},
+        "url": {{ canonicalUrl|json_encode|raw }},
+        "name": {{ seoTitle|json_encode|raw }},
+        "description": {{ seoDesc|json_encode|raw }},
+        "isPartOf": { "@id": "https://majsterholic.sk/#website" },
+        "about": { "@id": "https://majsterholic.sk/#barbershop" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": {{ ogImageUrl|json_encode|raw }},
+          "width": 1200,
+          "height": 630
+        },
+        "inLanguage": {{ (currentLang == 'en' ? 'en-US' : 'sk-SK')|json_encode|raw }}
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body x-data="majsterApp" data-bookio-url="{{ fallbackBookioUrl }}">
+
+  <a class="skip-link" href="#top" x-text="t.skipLink">
+    {{ currentLang == 'en' ? 'Skip to main content' : 'Preskočiť na hlavný obsah' }}
+  </a>
+
+  <!-- =====================================================================
+       MAIN CONTENT (NO NAVIGATION BAR)
+       ===================================================================== -->
+  <main id="top">
+
+    <!-- ===================================================================
+         00 — HLAVNÁ STRÁNKA (FOGGY BARBERSHOP MIRROR HERO)
+         Craft CMS: entry.title (Nadpis), entry.heroImage, entry.intro
+         =================================================================== -->
+    <section
+      class="hero"
+      aria-labelledby="hero-heading"
+      @pointermove="updateMirrorMist($event)"
+    >
+      <!-- Top-Right Language Selector (SK / EN — Craft Multi-Site + Instant Toggle) -->
+      <div class="hero__lang" role="group" :aria-label="t.langAria" data-hero-enter>
+        <a
+          href="{{ skUrl }}"
+          class="hero__lang-btn"
+          :class="{ 'is-active': lang === 'sk' }"
+          :aria-current="lang === 'sk' ? 'page' : null"
+          @click="handleLangSwitch($event, 'sk')"
+        >
+          SK
+        </a>
+        <span class="hero__lang-sep" aria-hidden="true">/</span>
+        <a
+          href="{{ enUrl }}"
+          class="hero__lang-btn"
+          :class="{ 'is-active': lang === 'en' }"
+          :aria-current="lang === 'en' ? 'page' : null"
+          @click="handleLangSwitch($event, 'en')"
+        >
+          EN
+        </a>
+      </div>
+
+      <!-- Foggy Mirror Background Stack (entry.heroImage — samo sa rozostrí) -->
+      <div class="hero__mirror" aria-hidden="true">
+        <img
+          class="hero__mirror-fallback"
+          :class="{ 'is-dimmed': mirrorLive }"
+          src="{{ heroImageUrl }}"
+          alt=""
+          width="{{ heroImageWidth }}"
+          height="{{ heroImageHeight }}"
+          fetchpriority="high"
+        >
+        <video
+          id="mirror-video"
+          class="hero__mirror-video"
+          :class="{ 'is-live': mirrorLive }"
+          autoplay
+          muted
+          playsinline
+          role="none"
+          aria-hidden="true"
+        ></video>
+        <div class="hero__mirror-frost"></div>
+      </div>
+
+      <div class="wrap">
+        <div class="hero__center">
+          <p class="hero__meta" data-hero-enter>PALISÁDY 23 · BRATISLAVA</p>
+
+          <!-- Page 7 Stacked MH Monogram + MAJSTER HOLIČ Wordmark Lockup -->
+          <div class="hero__brand" data-hero-enter>
+            <svg class="hero__monogram" viewBox="0 0 420 337" fill="currentColor" aria-hidden="true">
+              <path d="M0 0H246V337H173V62H159V337H86V62H72V337H0V0ZM260 0H333V137H347V0H420V337H347V200H333V337H260V0Z"/>
+            </svg>
+            <h1 id="hero-heading">{{ heroHeading }}</h1>
+          </div>
+
+          <p class="hero__lead" data-hero-enter {% if not (entry and entry.intro) %}x-text="t.heroLead"{% endif %}>
+            {{ heroIntro }}
+          </p>
+
+          <div class="btn-row" id="hero-cta-group" data-hero-enter>
+            <a class="btn btn--primary" href="#rezervacia" @click.prevent="triggerBooking()">
+              <span x-text="t.bookCta">{{ currentLang == 'en' ? 'BOOK APPOINTMENT' : 'REZERVOVAŤ TERMÍN' }}</span>
+              <svg class="m-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M1.5 7H12.5M12.5 7L8 2.5M12.5 7L8 11.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </a>
+            <a class="btn btn--secondary" href="#cennik">
+              <span x-text="t.pricingCta">{{ currentLang == 'en' ? 'PRICE LIST' : 'CENNÍK' }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barely Visible Mirror Camera Trigger at Bottom of Hero -->
+      <button
+        type="button"
+        class="hero__mirror-trigger"
+        @click="toggleMirrorCamera()"
+        :aria-pressed="mirrorLive.toString()"
+      >
+        <span x-text="mirrorLive ? t.mirrorOff : t.mirrorOn">
+          {{ currentLang == 'en' ? 'Turn on mirror' : 'Zapnúť zrkadlo' }}
+        </span>
+      </button>
+    </section>
+
+    <!-- ===================================================================
+         01 — O MNE (DESKTOP: CUTOUT LEFT + STORY RIGHT | MOBILE: STORY FIRST + CUTOUT UNDERNEATH)
+         Craft CMS: entry.quote (Citát), entry.aboutText (O mne text — CKEditor)
+         =================================================================== -->
+    <section class="section about" id="o-mne" aria-labelledby="about-heading">
+      <div class="wrap">
+        <div class="swiss-grid about__grid">
+          <!-- Desktop Left (5 cols) / Mobile Underneath: Kuco Cutout Portrait -->
+          <div class="span-5 span-md-12 about__cutout-col">
+            <img
+              class="about__cutout-img"
+              src="/assets/img/kuco-cutout.webp"
+              :alt="t.aboutPortraitAlt"
+              alt="{{ currentLang == 'en' ? 'Jakub Kucek (Kuco) — founder of Majster Holič barbershop' : 'Jakub Kucek (Kuco) — zakladateľ barbershopu Majster Holič' }}"
+              width="848"
+              height="1264"
+              loading="lazy"
+            >
+          </div>
+
+          <!-- Desktop Right (7 cols) / Mobile First: Quote + CKEditor Narrative + Bottom Signature -->
+          <div class="span-7 span-md-12 about__story-col">
+            <span class="section-label" id="about-heading" x-text="t.aboutLabel">
+              {{ currentLang == 'en' ? 'ABOUT ME' : 'O MNE' }}
+            </span>
+
+            <blockquote class="about__quote">
+              <p {% if not (entry and entry.quote) %}x-text="t.aboutQuote"{% endif %}>{{ aboutQuote }}</p>
+            </blockquote>
+
+            <!-- Craft CMS CKEditor Field: entry.aboutText -->
+            <div class="about__prose">
+              {% if hasAboutText %}
+                {{ entry.aboutText }}
+              {% else %}
+                <p x-text="t.aboutP1">
+                  Volám sa Jakub Kucek, no väčšina klientov ma pozná pod prezývkou Kuco.
+                </p>
+                <p x-text="t.aboutP2">
+                  Barberingu sa venujem viac ako desať rokov. Začínal som v období, keď sa slovenská barberská scéna ešte len rodila, a patrím k prvej generácii barberov, ktorá ju na Slovensku formovala.
+                </p>
+                <p x-text="t.aboutP3">
+                  Zakladám si na presnom detaile, čistej línii a strihu, ktorý drží tvar aj týždne po návšteve. Rovnako dôležitý je pre mňa osobný prístup ku každému, kto si sadne do kresla.
+                </p>
+                <p x-text="t.aboutP4">
+                  V Majster Holič máš svoj čas aj pokoj — priateľskú atmosféru, otvorený rozhovor a istotu, že odchádzaš upravený a spokojný.
+                </p>
+                <p x-text="t.aboutP5">
+                  Vitaj v Majster Holič. Budem rád, ak budeš súčasťou ďalšej dekády.
+                </p>
+              {% endif %}
+            </div>
+
+            <div class="about__signature">
+              <svg class="about__signature-badge" viewBox="0 0 680 680" fill="none" aria-hidden="true">
+                <circle cx="340" cy="340" r="340" fill="#111010"/>
+                <circle cx="340" cy="340" r="334" stroke="#2D2A2B" stroke-width="12"/>
+                <path transform="translate(130, 171.5)" fill="#D6C9CA" d="M0 0H246V337H173V62H159V337H86V62H72V337H0V0ZM260 0H333V137H347V0H420V337H347V200H333V337H260V0Z"/>
+              </svg>
+              <div class="about__signature-text">
+                <span class="about__signature-name">Jakub „Kuco“ Kucek</span>
+                <span class="about__signature-role">MAJSTER HOLIČ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 — CENNÍK & REZERVÁCIA (PANTONE PMS 7632 C #D6C9CA PURPLISH)
+         Craft CMS: entry.priceMatrix (Matrix -> Služba: title, price, bookioLink)
+         =================================================================== -->
+    <section class="section section--mauve pricing" id="cennik" aria-labelledby="pricing-heading">
+      <div class="wrap">
+        <div class="swiss-grid">
+          <!-- Left 7 Columns: Minimal Price List -->
+          <div class="span-7 span-md-12">
+            <span class="section-label" x-text="t.servicesLabel">
+              {{ currentLang == 'en' ? 'SERVICES' : 'SLUŽBY' }}
+            </span>
+            <h2 id="pricing-heading" x-text="t.pricingHeading">
+              {{ currentLang == 'en' ? 'Price List' : 'Cenník' }}
+            </h2>
+
+            <ul class="pricing__list" role="list">
+              <template x-for="(service, idx) in services" :key="service.id">
+                <li
+                  class="pricing__row"
+                  :class="{ 'is-active': activeServiceIndex === idx }"
+                  tabindex="0"
+                  role="button"
+                  :aria-pressed="(activeServiceIndex === idx).toString()"
+                  @click="selectService(idx)"
+                  @keydown.enter.prevent="selectService(idx)"
+                  @keydown.space.prevent="selectService(idx)"
+                >
+                  <span class="pricing__row-title" x-text="service.title">Strih</span>
+                  <span class="pricing__row-meta">
+                    <span class="pricing__row-price" x-text="service.price">35 €</span>
+                    <span class="pricing__row-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                    </span>
+                  </span>
+                </li>
+              </template>
+            </ul>
+          </div>
+
+          <!-- Right 5 Columns: Minimal Bookio Reservation Block (#rezervacia) -->
+          <div class="span-5 span-md-12" id="rezervacia">
+            <div class="pricing__console">
+              <div>
+                <div class="pricing__console-head">
+                  <div>
+                    <span class="section-label" x-text="t.onlineTermsLabel">
+                      {{ currentLang == 'en' ? 'ONLINE BOOKING' : 'ONLINE TERMÍNY' }}
+                    </span>
+                    <h2 x-text="t.bookingHeading">
+                      {{ currentLang == 'en' ? 'Booking' : 'Rezervácia' }}
+                    </h2>
+                  </div>
+                  <svg class="pricing__console-mark" viewBox="0 0 420 337" fill="currentColor" aria-hidden="true">
+                    <path d="M0 0H246V337H173V62H159V337H86V62H72V337H0V0ZM260 0H333V137H347V0H420V337H347V200H333V337H260V0Z"/>
+                  </svg>
+                </div>
+                <p class="pricing__console-desc" x-text="t.bookingDesc">
+                  {{ currentLang == 'en' ? 'Online appointment booking powered by Bookio.' : 'Online rezervácia prostredníctvom systému Bookio.' }}
+                </p>
+              </div>
+
+              <div class="pricing__console-selected">
+                <span class="muted" x-text="currentService.title">Strih + brada (kombo)</span>
+                <span class="mono" style="color: var(--accent-mauve); font-size: 1rem;" x-text="currentService.price">40 €</span>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn--primary btn--wide"
+                @click="triggerBooking()"
+              >
+                <span x-text="t.bookCta">{{ currentLang == 'en' ? 'BOOK APPOINTMENT' : 'REZERVOVAŤ TERMÍN' }}</span>
+                <svg class="m-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M1.5 7H12.5M12.5 7L8 2.5M12.5 7L8 11.5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 — RECENZIE (AUTO-LOADED SLIDER WITHOUT FILTER TABS)
+         Craft CMS Tip: Recenzie sú načítavané automaticky
+         =================================================================== -->
+    <section class="section section--reviews reviews" id="recenzie" aria-labelledby="reviews-heading">
+      <div class="wrap">
+        <div class="reviews__head" data-reveal>
+          <div>
+            <span class="section-label" x-text="t.reviewsLabel">
+              {{ currentLang == 'en' ? 'CLIENT REVIEWS · 5.0 ★' : 'HODNOTENIA KLIENTOV · 5.0 ★' }}
+            </span>
+            <h2 id="reviews-heading" x-text="t.reviewsHeading">
+              {{ currentLang == 'en' ? 'Reviews' : 'Recenzie' }}
+            </h2>
+          </div>
+
+          <div class="reviews__controls">
+            <div class="reviews__nav" aria-label="Posunúť recenzie">
+              <button
+                type="button"
+                class="reviews__arrow"
+                @click="slideReviews(-1)"
+                :aria-label="t.reviewsPrevAria"
+              >
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M13.5 8H2.5M2.5 8L7 3.5M2.5 8L7 12.5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="reviews__arrow"
+                @click="slideReviews(1)"
+                :aria-label="t.reviewsNextAria"
+              >
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="reviews__viewport"
+          data-reveal
+          @mouseenter="pauseReviewAutoplay()"
+          @mouseleave="resumeReviewAutoplay()"
+        >
+          <div class="reviews__track" x-ref="reviewsTrack" tabindex="0" aria-label="Posuvný zoznam recenzií">
+            <template x-for="review in reviews" :key="review.id">
+              <article class="reviews__card">
+                <div>
+                  <div class="reviews__card-top">
+                    <span class="reviews__card-source" x-text="review.source">Bookio</span>
+                    <span class="reviews__card-stars" aria-label="5 / 5 ★">★★★★★</span>
+                  </div>
+                  <p class="reviews__card-text" style="margin-top: 20px;" x-text="(lang === 'en' ? '“' : '„') + review.text + (lang === 'en' ? '”' : '“')"></p>
+                </div>
+                <div class="reviews__card-foot">
+                  <span class="reviews__card-author" x-text="review.author">Martin K.</span>
+                  <span class="reviews__card-meta" x-text="review.service">Strih + brada</span>
+                </div>
+              </article>
+            </template>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 — GALÉRIA (WHITE SECTION #F7F5F3)
+         Craft CMS: entry.galleryIntro (CKEditor), entry.gallery (Assets)
+         =================================================================== -->
+    <section class="section section--white gallery" id="galeria" aria-labelledby="gallery-heading">
+      <div class="wrap">
+        <div class="gallery__head">
+          <div>
+            <span class="section-label" x-text="t.galleryLabel">
+              {{ currentLang == 'en' ? 'THE SPACE' : 'PRIESTOR' }}
+            </span>
+            <h2 id="gallery-heading" x-text="t.galleryHeading">
+              {{ currentLang == 'en' ? 'Gallery' : 'Galéria' }}
+            </h2>
+          </div>
+
+          <div class="gallery__intro muted" style="max-width: 48ch;">
+            {% if hasGalleryIntro %}
+              {{ entry.galleryIntro }}
+            {% else %}
+              <p x-text="t.galleryDesc">
+                Galéria s fotografiami interiéru barbershopu, pracovného priestoru, detailov a celkovej atmosféry Majster Holič.
+              </p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="gallery__grid">
+          {% for photo in cmsGallery %}
+            {% set slotIndex = ((loop.index0) % 5) + 1 %}
+            <div class="gallery__item gallery__item--{{ slotIndex }}">
+              <button
+                type="button"
+                class="photo-trigger"
+                :aria-label="gallery[{{ loop.index0 }}] ? gallery[{{ loop.index0 }}].alt : {{ photo.alt|json_encode }}"
+                @click="openLightbox({{ loop.index0 }})"
+              >
+                <div class="photo-frame">
+                  <img
+                    src="{{ photo.src }}"
+                    :alt="gallery[{{ loop.index0 }}] ? gallery[{{ loop.index0 }}].alt : {{ photo.alt|json_encode }}"
+                    alt="{{ photo.alt }}"
+                    width="{{ photo.width }}"
+                    height="{{ photo.height }}"
+                    loading="lazy"
+                  >
+                </div>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 — KDE NÁS NÁJDEŠ (FULLSCREEN MAP SEAMLESSLY FLOWING INTO DARK BG)
+         Craft CMS: entry.mapText (CKEditor), entry.googleMapsURL (Link)
+         =================================================================== -->
+    <section class="section location" id="kde-nas-najdes" aria-labelledby="location-heading">
+      <!-- Fullscreen Map Background Layer -->
+      <div class="location__map-bg">
+        <div
+          id="palisady-map"
+          class="location__map-canvas"
+          role="region"
+          aria-label="Mapa s presnou polohou barbershopu Majster Holič na adrese Palisády 23, Bratislava"
+        ></div>
+      </div>
+
+      <!-- Foreground Content in Seamless Dark Zone -->
+      <div class="wrap location__wrap">
+        <div class="swiss-grid">
+          <div class="span-5 span-md-12 location__info">
+            <div class="location__blur-block">
+              <span class="section-label" x-text="t.locationLabel">
+                {{ currentLang == 'en' ? 'LOCATION' : 'LOKALITA' }}
+              </span>
+              <h2 id="location-heading" x-text="t.locationHeading">
+                {{ currentLang == 'en' ? 'Where to Find Us' : 'Kde nás nájdeš' }}
+              </h2>
+              <p class="location__address" data-moment="address-type">Palisády 23</p>
+            </div>
+
+            <!-- Craft CMS CKEditor Field: entry.mapText -->
+            <div class="location__blur-block location__details">
+              {% if hasMapText %}
+                {{ entry.mapText }}
+              {% else %}
+                <p x-text="t.locationP1">
+                  Barbershop Majster Holič sa nachádza v Bratislave na adrese Palisády 23.
+                </p>
+                <p x-text="t.locationP2">
+                  Nájdeš nás hneď oproti škole Milana Hodžu.
+                </p>
+              {% endif %}
+            </div>
+
+            <!-- Craft CMS Link Field: entry.googleMapsURL -->
+            <div class="location__blur-block location__blur-block--cta">
+              <a
+                class="btn btn--secondary"
+                href="{{ googleMapsHref }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span x-text="t.openMapsCta">
+                  {{ currentLang == 'en' ? 'OPEN IN GOOGLE MAPS' : 'OTVORIŤ V GOOGLE MAPS' }}
+                </span>
+                <svg class="m-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M1.5 7H12.5M12.5 7L8 2.5M12.5 7L8 11.5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       06 — KONTAKT & FOOTER (DARK)
+       ===================================================================== -->
+  <footer class="section section--dark closing" id="kontakt" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <div class="swiss-grid closing__grid" id="footer-cta-row">
+        <div class="span-4 span-md-12 closing__block">
+          <!-- Page 3 Horizontal MH + MAJSTER HOLIČ Lockup -->
+          <div class="closing__brand">
+            <svg class="closing__brand-mark" viewBox="0 0 420 337" fill="currentColor" aria-hidden="true">
+              <path d="M0 0H246V337H173V62H159V337H86V62H72V337H0V0ZM260 0H333V137H347V0H420V337H347V200H333V337H260V0Z"/>
+            </svg>
+            <span class="closing__brand-wordmark" id="contact-heading">MAJSTER HOLIČ</span>
+          </div>
+          <address class="closing__block-value">
+            Palisády 23, Bratislava
+          </address>
+        </div>
+
+        <div class="span-4 span-md-6 closing__block">
+          <span class="closing__block-label" x-text="t.contactConnectLabel">
+            {{ currentLang == 'en' ? 'Contact' : 'Spojenie' }}
+          </span>
+          <a class="closing__block-value tabular" href="tel:+421911712525">0911 712 525</a>
+          <a
+            class="closing__block-value"
+            href="https://www.instagram.com/kuco_majsterholic/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @kuco_majsterholic
+          </a>
+        </div>
+
+        <div class="span-4 span-md-6 closing__block">
+          <span class="closing__block-label" x-text="t.contactBookingLabel">
+            {{ currentLang == 'en' ? 'Booking' : 'Rezervácia' }}
+          </span>
+          <p class="muted" style="margin-bottom: 12px;">Bookio</p>
+          <div>
+            <button type="button" class="btn btn--primary" @click="triggerBooking()">
+              <span x-text="t.bookCta">{{ currentLang == 'en' ? 'BOOK APPOINTMENT' : 'REZERVOVAŤ TERMÍN' }}</span>
+              <svg class="m-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M1.5 7H12.5M12.5 7L8 2.5M12.5 7L8 11.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing__legal">
+        <span>&copy; 2026 {{ siteName }} — Palisády 23, Bratislava</span>
+        <div class="closing__legal-right">
+          <span>Jakub „Kuco“ Kucek</span>
+          <div class="closing__lang" role="group" :aria-label="t.langAria">
+            <a
+              href="{{ skUrl }}"
+              class="closing__lang-btn"
+              :class="{ 'is-active': lang === 'sk' }"
+              @click="handleLangSwitch($event, 'sk')"
+            >
+              SK
+            </a>
+            <span>/</span>
+            <a
+              href="{{ enUrl }}"
+              class="closing__lang-btn"
+              :class="{ 'is-active': lang === 'en' }"
+              @click="handleLangSwitch($event, 'en')"
+            >
+              EN
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       NATIVE <dialog> 1: GALLERY LIGHTBOX
+       ===================================================================== -->
+  <dialog
+    id="gallery-dialog"
+    class="swiss-dialog"
+    closedby="any"
+    aria-label="Prehliadač fotografií galérie"
+    @keydown.left.window="if ($el.open) prevPhoto()"
+    @keydown.right.window="if ($el.open) nextPhoto()"
+  >
+    <div class="swiss-dialog__head">
+      <span x-text="currentPhoto.num">01 / 05</span>
+      <form method="dialog">
+        <button type="submit" class="swiss-dialog__close" x-text="t.dialogClose">Zavrieť</button>
+      </form>
+    </div>
+    <div class="swiss-dialog__body" style="padding: 0;">
+      <img
+        class="gallery__lightbox-img"
+        :src="currentPhoto.src"
+        :alt="currentPhoto.alt"
+        width="1400"
+        height="960"
+      >
+    </div>
+    <div class="swiss-dialog__foot">
+      <button type="button" class="swiss-dialog__close" @click="prevPhoto()">&larr;</button>
+      <button type="button" class="swiss-dialog__close" @click="nextPhoto()">&rarr;</button>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       NATIVE <dialog> 2: BOOKIO ONLINE RESERVATION
+       ===================================================================== -->
+  <dialog
+    id="bookio-dialog"
+    class="swiss-dialog"
+    closedby="any"
+    aria-labelledby="bookio-dialog-title"
+  >
+    <div class="swiss-dialog__head">
+      <span>BOOKIO</span>
+      <form method="dialog">
+        <button type="submit" class="swiss-dialog__close" x-text="t.dialogClose">Zavrieť</button>
+      </form>
+    </div>
+    <div class="swiss-dialog__body">
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <h3 id="bookio-dialog-title" style="font-size: 1.5rem;" x-text="t.bookioModalTitle">Rezervácia termínu</h3>
+
+        <p class="muted" x-text="t.bookioModalDesc">
+          Online rezervácia prostredníctvom systému Bookio. Po doplnení odkazu na Bookio sa rezervačný formulár otvorí priamo.
+        </p>
+
+        <div style="border-top: 1px solid var(--border-grid); border-bottom: 1px solid var(--border-grid); padding: 16px 0; display: flex; justify-content: space-between; align-items: baseline;">
+          <span x-text="currentService.title">Strih + brada (kombo)</span>
+          <span class="mono" style="color: var(--accent-mauve);" x-text="currentService.price">40 €</span>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn--primary" href="tel:+421911712525">
+            <span>0911 712 525</span>
+          </a>
+          <a
+            class="btn btn--secondary"
+            href="https://www.instagram.com/kuco_majsterholic/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>@KUCO_MAJSTERHOLIC</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js" defer></script>
+</body>
+</html>

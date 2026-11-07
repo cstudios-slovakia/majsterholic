@@ -1,0 +1,53 @@
+dateModified: 1794079946
+email:
+  fromEmail: erik@cstudios.sk
+  fromName: Majsterholic
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  files:
+    hasUrls: true
+    name: files
+    settings:
+      path: $CRAFT_WEB_ROOT/files
+    type: craft\fs\Local
+    url: '@web/files'
+meta:
+  __names__:
+    2aadf2e7-4d13-4a89-bf13-88ecdd38e6ed: Homepage # Homepage
+    2c63f5bf-7df1-4027-978c-ed3dc77c08ff: CKEditor # CKEditor
+    3f50fcea-b77c-4d61-a275-62678af8a85a: Euro # Euro
+    5f81a8cd-7a1c-4850-a918-b9e859afa184: 'Price Matrix' # Price Matrix
+    35a6ecfb-ee05-4d69-ab8e-cc5905e170e4: Files # Files
+    60ad0591-a1be-400f-9a61-32fef07903d9: 'SK: Majsterholic' # SK: Majsterholic
+    1137a492-c811-4552-a7c3-8ce7d782bd21: Settings # Settings
+    7347a039-c2ae-47f6-b8f5-efd41a934fba: URL # URL
+    0676802a-49e7-4c28-91b5-de4c42a54802: SEO # SEO
+    5930929c-fe84-4f83-bc1f-0f925be9fff0: Služba # Služba
+    a142fd4f-5932-4d5d-b273-619f730895a9: Image # Image
+    b0a450d5-b4da-41fd-9538-e1df7c33d1e4: Gallery # Gallery
+    b626310e-5d41-4907-8ab1-b820ace4ae84: Majsterholic # Majsterholic
+    be95c28e-2be3-4da1-b357-6bd95c832d30: Homepage # Homepage
+    d0f56b93-8e43-4c80-a886-e360aa91cc2a: 'EN: Majsterholič' # EN: Majsterholič
+    d440f6da-5865-4634-b529-81689204a3a1: Textfield # Textfield
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+  seo:
+    edition: standard
+    enabled: true
+    schemaVersion: 3.2.0
+system:
+  edition: solo
+  live: true
+  name: Majsterholic
+  schemaVersion: 5.12.0.1
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

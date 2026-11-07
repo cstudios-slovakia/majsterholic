@@ -1,0 +1,45 @@
+# Majster Holič — AI & Search Crawler Policy
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /cpresources
+
+# Search Discovery & User-Triggered AI Retrieval Crawlers (Explicitly Allowed)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://majsterholic.sk/sitemap.xml
+# AI Knowledge Discovery:
+# llms.txt: https://majsterholic.sk/llms.txt
+# llms-full.txt: https://majsterholic.sk/llms-full.txt
+# pricing.md: https://majsterholic.sk/pricing.md

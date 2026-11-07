@@ -1,0 +1,1042 @@
+// ==========================================================================
+// Minimalist Section Layouts (00 Mirror -> 01 Dark -> 02 #D6C9CA -> 03 Reviews -> 04 White Gallery -> 05/06 Dark Footer)
+// ==========================================================================
+
+/* 00 — FOGGY BARBERSHOP MIRROR HERO SECTION (#top) */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--s-9);
+  min-height: 92svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid var(--border-grid);
+  background-color: var(--bg-dark);
+  --mx: 50%;
+  --my: 50%;
+
+  /* Foggy Mirror Background Stack (Default Blurred Barbershop + Live Webcam Mirror) */
+  &__mirror {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #111010;
+  }
+
+  &__mirror-fallback {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    filter: blur(11px) brightness(0.76) contrast(1.1) saturate(0.75);
+    transition: opacity 0.9s ease;
+
+    &.is-dimmed {
+      opacity: 0.1;
+    }
+  }
+
+  &__mirror-video {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    filter: blur(10px) brightness(0.84) contrast(1.1) saturate(0.8);
+    opacity: 0;
+    transition: opacity 0.9s ease;
+
+    &.is-live {
+      opacity: 1;
+    }
+  }
+
+  /* Steamed Glass Condensation & Vignette Layer */
+  &__mirror-frost {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    background:
+      radial-gradient(
+        520px circle at var(--mx) var(--my),
+        rgba(23, 22, 21, 0.04) 0%,
+        rgba(23, 22, 21, 0.34) 65%,
+        rgba(17, 16, 16, 0.72) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(214, 201, 202, 0.08) 0%,
+        rgba(17, 16, 16, 0.24) 55%,
+        rgba(23, 22, 21, 0.88) 100%
+      );
+    box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.55);
+  }
+
+  &__center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-5);
+    max-width: 920px;
+    margin-inline: auto;
+  }
+
+  /* Page 7 Stacked MH Monogram + MAJSTER HOLIČ Wordmark Lockup */
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 28px);
+  }
+
+  &__monogram {
+    width: clamp(92px, 11vw, 148px);
+    height: auto;
+    color: var(--text-primary);
+    filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.55));
+  }
+
+  &__meta {
+    font-family: var(--font-mono);
+    font-size: var(--t-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-mauve);
+  }
+
+  &__lead {
+    font-size: var(--t-lead);
+    line-height: 1.65;
+    color: #CBC5BE;
+    max-width: 46ch;
+    margin-inline: auto;
+  }
+
+  .btn-row {
+    justify-content: center;
+    margin-top: var(--s-2);
+  }
+
+  /* Barely visible mirror camera trigger at bottom of hero */
+  &__mirror-trigger {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    opacity: 0.22;
+    transition: opacity 0.25s ease, color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.85;
+      color: var(--accent-mauve);
+    }
+  }
+
+  /* Minimalist SK / EN Language Switcher in Top-Right of Hero */
+  &__lang {
+    position: absolute;
+    top: 24px;
+    right: var(--gut);
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border-grid);
+    background-color: rgba(17, 16, 16, 0.52);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  &__lang-sep {
+    color: var(--text-secondary);
+    opacity: 0.45;
+    user-select: none;
+  }
+
+  &__lang-btn {
+    padding: 4px 8px;
+    color: var(--text-secondary);
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--text-inverse);
+      background-color: var(--accent-mauve);
+      animation: btn-glitch-secondary 0.26s steps(2, end) forwards;
+    }
+
+    &.is-active {
+      color: var(--text-inverse);
+      background-color: var(--accent-mauve);
+      font-weight: 500;
+    }
+  }
+}
+
+/* 01 — O MNE SECTION (DESKTOP: CUTOUT LEFT + STORY RIGHT | MOBILE: STORY FIRST + CUTOUT UNDERNEATH) */
+.about {
+  padding-bottom: 0;
+  overflow: hidden;
+
+  &__grid {
+    align-items: end;
+  }
+
+  &__cutout-col {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: var(--s-5);
+
+    @media (max-width: 1023px) {
+      order: 2;
+      padding-top: var(--s-2);
+    }
+
+    /* Subtle Pantone #D6C9CA studio backlight behind the transparent cutout */
+    &::before {
+      content: "";
+      position: absolute;
+      width: 84%;
+      aspect-ratio: 1 / 1;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        circle,
+        rgba(214, 201, 202, 0.14) 0%,
+        rgba(214, 201, 202, 0.04) 45%,
+        transparent 72%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+  }
+
+  &__cutout-img {
+    position: relative;
+    z-index: 1;
+    width: ~"min(100%, 460px)";
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.65));
+  }
+
+  &__story-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: var(--s-9);
+    padding-left: var(--s-6);
+
+    @media (max-width: 1023px) {
+      order: 1;
+      padding-left: 0;
+      padding-bottom: var(--s-4);
+    }
+  }
+
+  &__quote {
+    margin-top: var(--s-2);
+    margin-bottom: var(--s-6);
+    padding-left: var(--s-5);
+    border-left: 2px solid var(--accent-mauve);
+
+    p {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.05vw, 1.85rem);
+      font-weight: 700;
+      font-variation-settings: "wdth" 104;
+      letter-spacing: -0.024em;
+      line-height: 1.28;
+      color: var(--text-primary);
+      max-width: 36ch;
+    }
+  }
+
+  /* CKEditor Ready Minimalist Prose */
+  &__prose {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    p {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 54ch;
+    }
+
+    p:first-of-type {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    p:last-of-type {
+      color: var(--text-primary);
+      padding-top: 4px;
+    }
+  }
+
+  /* Bottom Signature for Jakub "Kuco" Kucek + Circular MH Brand Seal (Page 4) */
+  &__signature {
+    margin-top: var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border-grid);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 54ch;
+
+    &-badge {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    &-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+      font-weight: 800;
+      font-variation-settings: "wdth" 108;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    &-role {
+      font-family: var(--font-mono);
+      font-size: var(--t-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-mauve);
+    }
+  }
+}
+
+/* 02 — CENNÍK & REZERVÁCIA (PANTONE PMS 7632 C #D6C9CA PURPLISH SECTION) */
+.pricing {
+  &__list {
+    margin-top: var(--s-6);
+    border-top: 1px solid var(--border-mauve);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-mauve);
+    cursor: pointer;
+    transition: padding-left 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &.is-active {
+      padding-left: 14px;
+      border-bottom-color: var(--text-inverse);
+
+      .pricing__row-title {
+        color: var(--text-inverse);
+        font-weight: 600;
+      }
+
+      .pricing__row-price {
+        color: var(--text-inverse);
+      }
+
+      .pricing__row-arrow {
+        color: var(--text-inverse);
+        border-color: var(--text-inverse);
+        transform: translateX(4px);
+      }
+    }
+
+    &.is-active {
+      .pricing__row-arrow {
+        background-color: var(--text-inverse);
+        color: var(--accent-mauve);
+      }
+    }
+
+    &-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #3B3536;
+      transition: color 0.2s ease;
+    }
+
+    &-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    &-price {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text-inverse);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    &-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(20, 19, 19, 0.26);
+      color: #463F40;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+      svg {
+        width: 15px;
+        height: 15px;
+      }
+    }
+  }
+
+  &__console {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    border: 1px solid var(--bg-dark);
+    padding: var(--s-7);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-6);
+    box-shadow:
+      0 22px 48px -12px rgba(17, 16, 16, 0.34),
+      0 8px 20px -6px rgba(17, 16, 16, 0.2);
+
+    @media (max-width: 639px) {
+      padding: var(--s-5);
+    }
+
+    .section-label {
+      color: var(--accent-mauve);
+    }
+
+    &-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--s-4);
+    }
+
+    &-mark {
+      width: 40px;
+      height: auto;
+      color: var(--accent-mauve);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    h2 {
+      color: var(--text-primary);
+    }
+
+    &-desc {
+      color: var(--text-secondary);
+      margin-top: var(--s-3);
+    }
+
+    &-selected {
+      padding-block: var(--s-4);
+      border-top: 1px solid var(--border-grid);
+      border-bottom: 1px solid var(--border-grid);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--s-4);
+    }
+  }
+}
+
+/* 03 — RECENZIE (GOOGLE & BOOKIO REVIEWS SLIDER — ABOVE GALLERY) */
+.reviews {
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-6);
+    margin-bottom: var(--s-7);
+
+    @media (max-width: 1023px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-4);
+    }
+  }
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border-grid);
+    color: var(--text-primary);
+    background-color: rgba(17, 16, 16, 0.55);
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--accent-mauve);
+      border-color: var(--accent-mauve);
+      color: var(--text-inverse);
+      animation: btn-glitch-secondary 0.26s steps(2, end) forwards;
+    }
+  }
+
+  &__filter {
+    padding: 8px 16px;
+    border: 1px solid var(--border-grid);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--accent-mauve);
+      border-color: var(--accent-mauve);
+      color: var(--text-inverse);
+      animation: btn-glitch-secondary 0.26s steps(2, end) forwards;
+    }
+
+    &.is-active {
+      background-color: var(--accent-mauve);
+      border-color: var(--accent-mauve);
+      color: var(--text-inverse);
+      font-weight: 500;
+    }
+  }
+
+  &__viewport {
+    position: relative;
+    width: 100%;
+  }
+
+  &__track {
+    display: flex;
+    gap: var(--s-5);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 4px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__card {
+    flex: 0 0 calc((100% - (2 * var(--s-5))) / 3);
+    scroll-snap-align: start;
+    border: 1px solid var(--border-grid);
+    background-color: rgba(17, 16, 16, 0.62);
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-5);
+    transition: border-color 0.2s ease, transform 0.25s ease;
+
+    @media (max-width: 1023px) {
+      flex: 0 0 calc((100% - var(--s-5)) / 2);
+    }
+
+    @media (max-width: 639px) {
+      flex: 0 0 88%;
+    }
+
+    &:hover {
+      border-color: rgba(214, 201, 202, 0.55);
+      transform: translateY(-2px);
+    }
+
+    &-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    &-source {
+      padding: 4px 10px;
+      border: 1px solid var(--border-grid);
+      color: var(--accent-mauve);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    &-stars {
+      color: var(--accent-mauve);
+      letter-spacing: 0.12em;
+    }
+
+    &-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    &-foot {
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--border-grid);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+
+    &-author {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    &-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+  }
+}
+
+/* 04 — GALÉRIA SECTION (WHITE #F7F5F3) */
+.gallery {
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-6);
+    margin-bottom: var(--s-6);
+
+    @media (max-width: 1023px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-3);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+
+  &__item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-white);
+
+    &--1 {
+      grid-column: span 7;
+      aspect-ratio: 16 / 10;
+    }
+
+    &--2 {
+      grid-column: span 5;
+      height: 100%;
+    }
+
+    &--3,
+    &--4,
+    &--5 {
+      grid-column: span 4;
+      aspect-ratio: 4 / 3;
+    }
+
+    @media (max-width: 1023px) {
+      &--1, &--2 {
+        grid-column: span 6;
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    @media (max-width: 639px) {
+      &--1, &--2, &--3, &--4, &--5 {
+        grid-column: 1 / -1;
+        aspect-ratio: 4 / 3;
+      }
+    }
+  }
+
+  &__lightbox-img {
+    width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    background-color: var(--bg-dark);
+  }
+}
+
+/* 05 — KDE NÁS NÁJDEŠ SECTION (SEAMLESS FULLSCREEN MAP FLOWING INTO DARK BACKGROUND) */
+.location {
+  position: relative;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: var(--s-9);
+  border-bottom: none;
+
+  /* Fullscreen Map Layer seamlessly masked into the dark section background */
+  &__map-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--bg-dark);
+
+    /* Multi-directional organic fade so the map emerges from the dark background on the right and dissolves into the top, bottom, and left text zone */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        /* Left-to-right fade: solid dark behind the left text, smoothly opening up over the map on the right */
+        linear-gradient(
+          90deg,
+          var(--bg-dark) 0%,
+          rgba(17, 16, 16, 0.96) 24%,
+          rgba(17, 16, 16, 0.72) 42%,
+          rgba(17, 16, 16, 0.14) 64%,
+          rgba(17, 16, 16, 0.45) 92%,
+          var(--bg-dark) 100%
+        ),
+        /* Top & bottom seamless transition into neighboring sections */
+        linear-gradient(
+          180deg,
+          var(--bg-dark) 0%,
+          rgba(17, 16, 16, 0.65) 12%,
+          transparent 28%,
+          transparent 72%,
+          rgba(17, 16, 16, 0.75) 88%,
+          var(--bg-dark) 100%
+        ),
+        /* Radial spotlight around the Palisády 23 pin on the right */
+        radial-gradient(
+          ellipse 48% 58% at 68% 50%,
+          transparent 25%,
+          rgba(17, 16, 16, 0.65) 85%,
+          var(--bg-dark) 100%
+        );
+
+      @media (max-width: 1023px) {
+        background:
+          linear-gradient(
+            180deg,
+            var(--bg-dark) 0%,
+            rgba(17, 16, 16, 0.92) 34%,
+            rgba(17, 16, 16, 0.22) 68%,
+            var(--bg-dark) 100%
+          );
+      }
+    }
+  }
+
+  &__wrap {
+    position: relative;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  &__info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-6);
+    pointer-events: auto;
+  }
+
+  /* Borderless, boxless text groups that sit in the seamless dark/blurred zone */
+  &__blur-block {
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+
+    &--cta {
+      width: auto;
+      padding: 0;
+    }
+  }
+
+  &__address {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+    font-weight: 800;
+    font-variation-settings: "wdth" 108;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 1.04;
+    color: var(--text-primary);
+    margin-top: var(--s-2);
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--text-secondary);
+
+    p {
+      color: var(--text-secondary);
+    }
+  }
+
+  &__map-canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 82svh;
+    z-index: 1;
+    background-color: var(--bg-dark) !important;
+
+    /* Dark Architectural Monochrome Map Filter */
+    .leaflet-tile-pane {
+      filter: invert(1) hue-rotate(180deg) grayscale(1) contrast(1.12) brightness(0.74);
+    }
+
+    /* Position Zoom Controls on Top-Right so they don't collide with Left Text */
+    .leaflet-top.leaflet-left {
+      left: auto;
+      right: var(--gut);
+      top: 36px;
+    }
+
+    .leaflet-bar {
+      border: 1px solid var(--border-grid) !important;
+      box-shadow: none !important;
+
+      a {
+        background-color: rgba(17, 16, 16, 0.82) !important;
+        backdrop-filter: blur(10px);
+        color: var(--text-primary) !important;
+        border-bottom: 1px solid var(--border-grid) !important;
+        width: 32px !important;
+        height: 32px !important;
+        line-height: 32px !important;
+        font-family: var(--font-mono) !important;
+
+        &:hover {
+          background-color: var(--accent-mauve) !important;
+          color: var(--text-inverse) !important;
+        }
+      }
+    }
+
+    .leaflet-control-attribution {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      background: transparent !important;
+      color: rgba(158, 152, 147, 0.35) !important;
+      padding: 4px 16px;
+
+      a {
+        color: rgba(242, 239, 233, 0.45) !important;
+      }
+
+      svg {
+        display: none !important;
+      }
+    }
+  }
+}
+
+/* Custom Minimal Map Pin */
+.swiss-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-mauve);
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &__mark {
+    width: 18px;
+    height: auto;
+    color: var(--accent-mauve);
+    flex-shrink: 0;
+  }
+}
+
+/* 06 — KONTAKT & FOOTER (#kontakt) */
+.closing {
+  padding-block: var(--s-8) var(--s-6);
+
+  /* Page 3 Horizontal MH + MAJSTER HOLIČ Lockup */
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: var(--s-3);
+
+    &-mark {
+      width: 44px;
+      height: auto;
+      color: var(--accent-mauve);
+      flex-shrink: 0;
+    }
+
+    &-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 900;
+      font-variation-settings: "wdth" 108;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+  }
+
+  &__grid {
+    padding-bottom: var(--s-7);
+    border-bottom: 1px solid var(--border-grid);
+  }
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &-label {
+      font-family: var(--font-mono);
+      font-size: var(--t-mono);
+      font-weight: 400;
+      color: var(--accent-mauve);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    &-value {
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--accent-mauve);
+      }
+    }
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-top: var(--s-5);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  &__legal-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    &-btn {
+      padding: 2px 6px;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, background-color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--accent-mauve);
+      }
+
+      &.is-active {
+        color: var(--text-inverse);
+        background-color: var(--accent-mauve);
+        font-weight: 500;
+      }
+    }
+  }
+}

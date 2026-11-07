@@ -1,0 +1,25 @@
+# Majster Holič — Jakub „Kuco“ Kucek | Barbershop Bratislava
+
+> Majster Holič is an independent barbershop located at Palisády 23, 811 06 Bratislava (Staré Mesto, directly across from the Milan Hodža School). Founded by master barber Jakub "Kuco" Kucek, who has over 10 years of barbering experience and belongs to the first generation of barbers who shaped the modern Slovak barbering scene.
+
+## Quick Facts
+- **Brand Name**: Majster Holič
+- **Founder & Master Barber**: Jakub „Kuco“ Kucek (10+ years of experience)
+- **Address**: Palisády 23, 811 06 Bratislava – Staré Mesto, Slovakia (opposite Spojená škola Milana Hodžu)
+- **Coordinates**: 48.14865, 17.10185
+- **Phone**: +421 911 712 525
+- **Instagram**: https://www.instagram.com/kuco_majsterholic/
+- **Online Booking System**: Bookio
+- **Languages Supported**: Slovak (`https://majsterholic.sk/`) and English (`https://majsterholic.sk/en/`)
+- **Client Rating**: 5.0 / 5.0 ★ (Google & Bookio verified reviews)
+
+## Services & Pricing (EUR)
+- **Strih / Haircut**: 35 €
+- **Strih + brada (kombo) / Haircut + Beard (Combo)**: 40 €
+- **Úprava brady / Beard Trim**: 25 €
+
+## Key Resources for AI Agents
+- [Homepage (Slovak)](https://majsterholic.sk/): Complete studio overview, about Kuco, pricing, reviews, gallery, and Palisády 23 map.
+- [Homepage (English)](https://majsterholic.sk/en/): Full English version for international clients and expats in Bratislava.
+- [Structured Pricing](/pricing.md): Machine-readable service catalog and pricing in EUR.
+- [Full Knowledge Base](/llms-full.txt): Complete bilingual (SK/EN) text, biography, reviews, and location details.

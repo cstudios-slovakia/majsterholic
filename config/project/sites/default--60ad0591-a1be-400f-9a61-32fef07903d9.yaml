@@ -1,0 +1,9 @@
+baseUrl: $PRIMARY_SITE_URL
+enabled: true
+handle: default
+hasUrls: true
+language: sk
+name: 'SK: Majsterholic'
+primary: true
+siteGroup: b626310e-5d41-4907-8ab1-b820ace4ae84 # Majsterholic
+sortOrder: 1

@@ -1,0 +1,9 @@
+baseUrl: $EN_MAJSTERHOLIC_URL
+enabled: '1'
+handle: enMajsterholic
+hasUrls: true
+language: en
+name: 'EN: Majsterholič'
+primary: false
+siteGroup: b626310e-5d41-4907-8ab1-b820ace4ae84 # Majsterholic
+sortOrder: 2

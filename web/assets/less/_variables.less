@@ -1,0 +1,65 @@
+// ==========================================================================
+// Majster Holič — Minimalist Architectural Tokens (Pantone PMS 7632 C #D6C9CA)
+// Typography: Bold Extended Neo-Grotesk ('Archivo' Variable) + IBM Plex Mono
+// ==========================================================================
+
+:root {
+  /* Core Surfaces */
+  --bg-primary: #171615;         /* Dark Basalt (01 About Me & Dark Sections) */
+  --bg-dark: #111010;            /* Deep Matte Carbon (00 Mirror Hero & Footer) */
+  --bg-mauve: #D6C9CA;           /* Pantone PMS 7632 C Purplish Stone (02 Pricing) */
+  --bg-white: #F7F5F3;           /* Soft Architectural White (04 Gallery) */
+  --bg-reviews: #1E1C1D;         /* Dark Plum-Tinted Charcoal (03 Reviews) */
+
+  /* Typography — Dark Sections */
+  --text-primary: #F2EFE9;       /* Warm White on dark surfaces */
+  --text-secondary: #9E9893;     /* Muted Warm Gray on dark surfaces */
+  --text-inverse: #141313;       /* Deep Carbon on light/mauve surfaces */
+  --text-muted-light: #595253;   /* Muted Carbon on light/mauve surfaces */
+
+  /* Borders & Hairlines */
+  --border-grid: #2D2A2B;        /* 1px hairline on dark surfaces */
+  --border-dark: #242122;        /* 1px hairline on deep carbon */
+  --border-mauve: #B9AAAC;       /* 1px hairline on #D6C9CA mauve surface */
+  --border-white: #E2DDD9;       /* 1px hairline on #F7F5F3 white surface */
+  --border-steel: #464142;
+
+  /* Client Accent Color — Pantone PMS 7632 C */
+  --accent-mauve: #D6C9CA;       /* Pantone PMS 7632 C */
+  --accent-mauve-deep: #B8A3A5;  /* Deeper shade for hover/borders on light */
+  --accent-warm: #D6C9CA;        /* Mapped primary accent to Pantone 7632 C */
+
+  /* Typography Families — Bold Geometric Neo-Grotesk System */
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Display Weight & Width Tokens matching the client's MAJSTER HOLIČ wordmark */
+  --display-weight: 800;
+  --display-stretch: 108%;
+  --display-tracking: -0.032em;
+
+  /* Restrained Bold Grotesk Type Scale */
+  --t-h1: clamp(2.65rem, 6.2vw + 0.5rem, 5.5rem);
+  --t-h2: clamp(1.85rem, 3.2vw + 0.35rem, 3rem);
+  --t-h3: clamp(1.2rem, 1.4vw + 0.25rem, 1.5rem);
+  --t-lead: clamp(1.0625rem, 1.05vw + 0.35rem, 1.225rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-mono: 0.75rem;
+
+  /* Generous Minimalist Spacing Scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
+  --s-8: clamp(64px, 8vw, 112px);
+  --s-9: clamp(88px, 11vw, 148px);
+
+  /* Layout Constants */
+  --max-w: 1320px;
+  --gut: clamp(20px, 4vw, 48px);
+}

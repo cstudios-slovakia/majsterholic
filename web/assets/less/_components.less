@@ -1,0 +1,310 @@
+// ==========================================================================
+// Minimalist Architectural Components (Pantone PMS 7632 C #D6C9CA)
+// ==========================================================================
+
+/* 1. Minimal Brutalist Buttons with Color-Glitch Hover */
+@keyframes btn-glitch-primary {
+  0% {
+    background-color: var(--bg-white);
+    border-color: var(--bg-white);
+    color: var(--text-inverse);
+    transform: translate(0, 0);
+  }
+  18% {
+    background-color: var(--accent-mauve);
+    border-color: var(--accent-mauve);
+    color: var(--text-inverse);
+    transform: translate(-3px, 1px);
+    box-shadow: 3px 0 0 var(--bg-white), -3px 0 0 var(--bg-dark);
+  }
+  36% {
+    background-color: var(--bg-dark);
+    border-color: var(--accent-mauve);
+    color: var(--accent-mauve);
+    transform: translate(3px, -1px);
+    box-shadow: -3px 0 0 var(--accent-mauve), 3px 0 0 var(--bg-white);
+  }
+  54% {
+    background-color: var(--bg-white);
+    border-color: var(--bg-white);
+    color: var(--text-inverse);
+    transform: translate(-2px, 0);
+    box-shadow: 2px 0 0 var(--accent-mauve);
+  }
+  74% {
+    background-color: var(--accent-mauve);
+    border-color: var(--accent-mauve);
+    color: var(--text-inverse);
+    transform: translate(2px, 1px);
+    box-shadow: -2px 0 0 var(--bg-white);
+  }
+  100% {
+    background-color: var(--accent-mauve);
+    border-color: var(--accent-mauve);
+    color: var(--text-inverse);
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+}
+
+@keyframes btn-glitch-secondary {
+  0% {
+    background-color: transparent;
+    border-color: var(--border-steel);
+    color: var(--text-primary);
+    transform: translate(0, 0);
+  }
+  20% {
+    background-color: var(--accent-mauve);
+    border-color: var(--accent-mauve);
+    color: var(--text-inverse);
+    transform: translate(3px, -1px);
+    box-shadow: -3px 0 0 var(--bg-white);
+  }
+  42% {
+    background-color: var(--bg-white);
+    border-color: var(--bg-white);
+    color: var(--text-inverse);
+    transform: translate(-3px, 1px);
+    box-shadow: 3px 0 0 var(--accent-mauve);
+  }
+  65% {
+    background-color: transparent;
+    border-color: var(--accent-mauve);
+    color: var(--accent-mauve);
+    transform: translate(2px, 0);
+  }
+  84% {
+    background-color: var(--accent-mauve);
+    border-color: var(--accent-mauve);
+    color: var(--text-inverse);
+    transform: translate(-1px, -1px);
+  }
+  100% {
+    background-color: var(--accent-mauve);
+    border-color: var(--accent-mauve);
+    color: var(--text-inverse);
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+}
+
+@keyframes btn-arrow-glitch {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(6px) skewX(-12deg); }
+  50% { transform: translateX(-2px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(3px); }
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 0;
+  white-space: nowrap;
+  overflow: hidden;
+
+  .m-arrow {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    transition: transform 0.15s steps(2, end);
+  }
+
+  &:hover .m-arrow,
+  &:focus-visible .m-arrow {
+    animation: btn-arrow-glitch 0.28s steps(2, end) forwards;
+  }
+
+  &--primary {
+    background-color: var(--bg-white);
+    color: var(--text-inverse);
+    border: 1px solid var(--bg-white);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--accent-mauve);
+      border-color: var(--accent-mauve);
+      color: var(--text-inverse);
+      animation: btn-glitch-primary 0.3s steps(2, end) forwards;
+    }
+  }
+
+  &--secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-steel);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--accent-mauve);
+      border-color: var(--accent-mauve);
+      color: var(--text-inverse);
+      animation: btn-glitch-secondary 0.3s steps(2, end) forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:focus-visible,
+    &:hover .m-arrow,
+    &:focus-visible .m-arrow {
+      animation: none !important;
+    }
+  }
+
+  &--wide {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  align-items: center;
+
+  @media (max-width: 639px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+/* 2. Photograph Frame (Zero radius) */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #EAE5E3;
+  width: 100%;
+  height: 100%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+a.photo-trigger,
+button.photo-trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+
+  &:hover .photo-frame img,
+  &:focus-visible .photo-frame img {
+    transform: scale(1.025);
+  }
+}
+
+/* 3. Native <dialog> Modal System */
+.swiss-dialog {
+  border: 1px solid var(--border-grid);
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  padding: 0;
+  max-width: ~"min(92vw, 960px)";
+  width: 100%;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease-out,
+              transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              display 0.2s allow-discrete,
+              overlay 0.2s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    transform: translateY(0);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(12, 12, 11, 0.88);
+    opacity: 0;
+    transition: opacity 0.2s ease-out,
+                display 0.2s allow-discrete,
+                overlay 0.2s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-grid);
+    font-family: var(--font-mono);
+    font-size: var(--t-mono);
+    color: var(--text-secondary);
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border-grid);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--accent-mauve);
+      border-color: var(--accent-mauve);
+      color: var(--text-inverse);
+      animation: btn-glitch-secondary 0.26s steps(2, end) forwards;
+    }
+  }
+
+  &__body {
+    padding: 32px;
+
+    @media (max-width: 639px) {
+      padding: 20px;
+    }
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-grid);
+  }
+}

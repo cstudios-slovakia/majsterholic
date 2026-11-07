@@ -1,0 +1,88 @@
+allowLineBreaksInTitles: false
+color: amber
+description: null
+fieldLayouts:
+  716f3b0d-65ca-42c3-8420-1246cbfce663:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-11-07T19:20:36+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: 'Názov služby'
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: fe2f62d5-e615-4d5d-8182-258e0d4d21c2
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-11-07T19:23:22+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3f50fcea-b77c-4d61-a275-62678af8a85a # Euro
+            handle: price
+            instructions: null
+            label: 'Cena služby'
+            oldFieldUid: 3f50fcea-b77c-4d61-a275-62678af8a85a # Euro
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c8fba2c1-53e8-4087-a5a0-061df6437512
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-11-07T19:23:22+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7347a039-c2ae-47f6-b8f5-efd41a934fba # URL
+            handle: bookioLink
+            instructions: null
+            label: 'Bookio link'
+            oldFieldUid: 7347a039-c2ae-47f6-b8f5-efd41a934fba # URL
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 09a69fe1-394f-4a88-9e13-b3e1ff59586c
+            userCondition: null
+            warning: null
+            width: 25
+        name: Content
+        uid: 124aae2b-e81f-49a1-b326-c4d73115321d
+        userCondition: null
+    thumbFieldKey: null
+handle: service
+hasTitleField: true
+icon: scissors
+name: Služba
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

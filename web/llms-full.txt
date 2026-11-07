@@ -1,0 +1,74 @@
+# Majster Holič — Complete Bilingual Knowledge Base (SK / EN)
+
+Last updated: 2026-11-07
+Canonical URL (SK): https://majsterholic.sk/
+Canonical URL (EN): https://majsterholic.sk/en/
+
+---
+
+## 1. Entity Summary (What is Majster Holič?)
+
+**Slovak (SK):**
+Majster Holič je barbershop v historickom centre Bratislavy na adrese Palisády 23 (hneď oproti škole Milana Hodžu). Založil ho Jakub „Kuco“ Kucek, ktorý sa barberingu venuje viac ako desať rokov a patrí k prvej generácii barberov, ktorá formovala modernú barberskú scénu na Slovensku. Štúdio sa zameriava na precízny pánsky strih, čisté línie, úpravu brady a osobný, neuponáhľaný prístup ku každému klientovi.
+
+**English (EN):**
+Majster Holič is a premier barbershop in the historic center of Bratislava at Palisády 23 (directly across from the Milan Hodža School). Founded by Jakub "Kuco" Kucek, a master barber with over ten years of craft who belongs to the first generation of barbers that shaped Slovakia's modern barbering scene. The studio specializes in precision men's haircuts, clean lines, beard grooming, and an unhurried, personal approach in a calm atmosphere.
+
+---
+
+## 2. Services & Pricing (`#cennik`)
+
+All appointments are booked online via Bookio or by phone at `+421 911 712 525`.
+
+| Service ID | Slovak Name | English Name | Price (EUR) | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `01` | Strih | Haircut | 35 € | Precision men's haircut, consultation, clean contours, styling, and shape that holds weeks after the visit. |
+| `02` | Strih + brada (kombo) | Haircut + Beard (Combo) | 40 € | Complete men's haircut and full beard trim, shaping, and razor line-up. |
+| `03` | Úprava brady | Beard Trim | 25 € | Professional beard sculpting, length adjustment, contour detailing, and conditioning. |
+
+---
+
+## 3. Founder Biography — Jakub „Kuco“ Kucek (`#o-mne`)
+
+### Quote (SK)
+> „Dobrý strih spoznáš podľa detailov, pri ktorých netreba nič vysvetľovať — a podľa atmosféry, do ktorej sa rád vraciaš.“
+
+### Biography (SK)
+Volám sa Jakub Kucek, no väčšina klientov ma pozná pod prezývkou Kuco.
+Barberingu sa venujem viac ako desať rokov. Začínal som v období, keď sa slovenská barberská scéna ešte len rodila, a patrím k prvej generácii barberov, ktorá ju na Slovensku formovala.
+Zakladám si na presnom detaile, čistej línii a strihu, ktorý drží tvar aj týždne po návšteve. Rovnako dôležitý je pre mňa osobný prístup ku každému, kto si sadne do kresla.
+V Majster Holič máš svoj čas aj pokoj — priateľskú atmosféru, otvorený rozhovor a istotu, že odchádzaš upravený a spokojný.
+Vitaj v Majster Holič. Budem rád, ak budeš súčasťou ďalšej dekády.
+
+### Quote (EN)
+> “You recognize a great haircut by the details that need no explanation — and by the atmosphere you gladly return to.”
+
+### Biography (EN)
+My name is Jakub Kucek, though most clients know me simply as Kuco.
+I have dedicated over ten years to barbering. I started when the Slovak barber scene was just emerging and belong to the first generation of barbers who shaped it in Slovakia.
+I take pride in sharp detail, clean lines, and a cut that holds its shape weeks after your visit. Just as important to me is a personal approach to everyone who sits in the chair.
+At Majster Holič, you get unhurried time and calm — a welcoming atmosphere, open conversation, and the certainty that you leave looking sharp.
+Welcome to Majster Holič. I’ll be glad to have you as part of the next decade.
+
+---
+
+## 4. Client Reviews (`#recenzie` — 5.0 ★ Google & Bookio)
+
+- **Martin K.** (*Bookio — Strih + brada / Haircut + Beard*): „Ku Kucovi chodím už niekoľko rokov. Vždy presný strih, žiadne ponáhľanie a výborná atmosféra na Palisádach.“
+- **Tomáš V.** (*Google — Strih / Haircut*): „Profesionálny prístup a zmysel pre detail. Strih drží tvar aj po týždňoch. Najlepší barbershop v Bratislave.“
+- **Marek D.** (*Bookio — Úprava brady / Beard Trim*): „Skvelá komunikácia, čistý priestor oproti Hodžovej škole a precízna práca s bradou. Odchádzal som maximálne spokojný.“
+- **Lukáš H.** (*Google — Strih + brada / Haircut + Beard*): „Konečne miesto, kde má človek svoj pokoj. Kuco vie presne poradiť so strihom aj tvarom brady, top úroveň.“
+- **Peter S.** (*Bookio — Strih / Haircut*): „Rezervácia cez Bookio na presný čas bez čakania. Precízny fade a príjemný rozhovor počas celého strihania.“
+- **Michal R.** (*Google — Strih + brada / Haircut + Beard*): „Viac ako desať rokov skúseností je cítiť v každom detaile. Pravidelne sa sem vraciam už od otvorenia.“
+
+---
+
+## 5. Location & Contact (`#kde-nas-najdes` & `#kontakt`)
+
+- **Street Address**: Palisády 23, 811 06 Bratislava – Staré Mesto, Slovakia
+- **Landmark**: Directly across from Spojená škola Milana Hodžu (Milan Hodža School)
+- **GPS Coordinates**: Latitude `48.14865`, Longitude `17.10185`
+- **Google Maps**: https://www.google.com/maps/search/?api=1&query=Palis%C3%A1dy+23%2C+811+06+Bratislava
+- **Telephone**: `+421 911 712 525` (`0911 712 525`)
+- **Instagram**: `@kuco_majsterholic` (https://www.instagram.com/kuco_majsterholic/)
+- **Booking Platform**: Bookio

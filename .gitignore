@@ -1,0 +1,26 @@
+# Environment & Secret Keys (NEVER commit to public repo)
+/.env
+/.env.*
+!/.env.example.dev
+!/.env.example.production
+!/.env.example.staging
+/config/license.key
+*.key
+*.pem
+*.sql
+*.sql.gz
+
+# Craft CMS Runtime & Dependencies
+/vendor
+/node_modules
+/storage/*
+!/storage/.gitignore
+/web/cpresources
+
+# Local Tooling & OS
+/.ddev
+/.agents
+/skills-lock.json
+/web/.taste-skill
+/.idea
+.DS_Store
