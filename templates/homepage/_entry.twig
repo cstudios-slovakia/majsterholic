@@ -80,37 +80,58 @@
     {
       src: '/assets/img/gallery-01.webp',
       alt: currentLang == 'en' ? 'Interior of Majster Holič barbershop at Palisády 23 in Bratislava' : 'Interiér barbershopu Majster Holič na Palisádach 23 v Bratislave',
-      num: '01 / 05',
+      num: '01 / 08',
       width: 1400,
       height: 960
     },
     {
       src: '/assets/img/gallery-02.webp',
       alt: currentLang == 'en' ? 'Barber chair and studio space at Majster Holič' : 'Pracovné kreslo a priestor Majster Holič',
-      num: '02 / 05',
+      num: '02 / 08',
       width: 1000,
       height: 750
     },
     {
       src: '/assets/img/gallery-03.webp',
       alt: currentLang == 'en' ? 'Close-up of professional barbering tools at Majster Holič' : 'Detail profesionálnych nástrojov v barbershope Majster Holič',
-      num: '03 / 05',
+      num: '03 / 08',
       width: 1000,
       height: 1000
     },
     {
       src: '/assets/img/gallery-04.webp',
       alt: currentLang == 'en' ? 'Precision haircut and detailing at Majster Holič' : 'Precízna práca a detail strihu v Majster Holič',
-      num: '04 / 05',
+      num: '04 / 08',
       width: 1000,
       height: 1000
     },
     {
       src: '/assets/img/gallery-05.webp',
       alt: currentLang == 'en' ? 'Atmosphere of Majster Holič barbershop in Bratislava' : 'Celková atmosféra barbershopu Majster Holič v Bratislave',
-      num: '05 / 05',
+      num: '05 / 08',
       width: 1000,
       height: 1000
+    },
+    {
+      src: '/assets/img/gallery-06.webp',
+      alt: currentLang == 'en' ? 'Precision men’s haircut at Majster Holič' : 'Detail pánskeho strihu v Majster Holič',
+      num: '06 / 08',
+      width: 1200,
+      height: 900
+    },
+    {
+      src: '/assets/img/gallery-07.webp',
+      alt: currentLang == 'en' ? 'Haircut and beard combo at Majster Holič' : 'Strih a úprava brady (Kombo) v Majster Holič',
+      num: '07 / 08',
+      width: 1200,
+      height: 900
+    },
+    {
+      src: '/assets/img/gallery-08.webp',
+      alt: currentLang == 'en' ? 'Beard grooming and razor detailing at Majster Holič' : 'Precízna úprava brady v Majster Holič',
+      num: '08 / 08',
+      width: 1200,
+      height: 900
     }
   ] %}
 {% endif %}
@@ -748,9 +769,15 @@
           </div>
         </div>
 
+        {% set totalGalleryCount = cmsGallery|length %}
+        {% set desktopShown = totalGalleryCount > 5 ? 5 : totalGalleryCount %}
+        {% set mobileShown = totalGalleryCount > 3 ? 3 : totalGalleryCount %}
+        {% set extraDesktop = totalGalleryCount - desktopShown %}
+        {% set extraMobile = totalGalleryCount - mobileShown %}
+
         <div class="gallery__grid">
-          {% for photo in cmsGallery %}
-            {% set slotIndex = ((loop.index0) % 5) + 1 %}
+          {% for photo in cmsGallery|slice(0, 5) %}
+            {% set slotIndex = loop.index %}
             <div class="gallery__item gallery__item--{{ slotIndex }}">
               <button
                 type="button"
@@ -767,6 +794,22 @@
                     height="{{ photo.height }}"
                     loading="lazy"
                   >
+                  {% if loop.index == desktopShown and extraDesktop > 0 %}
+                    <div class="gallery__more gallery__more--desktop" aria-hidden="true">
+                      <span class="gallery__more-count">+{{ extraDesktop }}</span>
+                      <span class="gallery__more-label" x-text="t.galleryMoreLabel">
+                        {{ currentLang == 'en' ? 'MORE PHOTOS' : 'ĎALŠIE FOTO' }}
+                      </span>
+                    </div>
+                  {% endif %}
+                  {% if loop.index == mobileShown and extraMobile > 0 %}
+                    <div class="gallery__more gallery__more--mobile" aria-hidden="true">
+                      <span class="gallery__more-count">+{{ extraMobile }}</span>
+                      <span class="gallery__more-label" x-text="t.galleryMoreLabel">
+                        {{ currentLang == 'en' ? 'MORE PHOTOS' : 'ĎALŠIE FOTO' }}
+                      </span>
+                    </div>
+                  {% endif %}
                 </div>
               </button>
             </div>

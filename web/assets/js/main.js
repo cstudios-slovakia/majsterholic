@@ -59,6 +59,7 @@ document.addEventListener('alpine:init', () => {
         galleryLabel: 'PRIESTOR',
         galleryHeading: 'Galéria',
         galleryDesc: 'Galéria s fotografiami interiéru barbershopu, pracovného priestoru, detailov a celkovej atmosféry Majster Holič.',
+        galleryMoreLabel: 'ĎALŠIE FOTO',
         locationLabel: 'LOKALITA',
         locationHeading: 'Kde nás nájdeš',
         locationP1: 'Barbershop Majster Holič sa nachádza v Bratislave na adrese Palisády 23.',
@@ -98,6 +99,7 @@ document.addEventListener('alpine:init', () => {
         galleryLabel: 'THE SPACE',
         galleryHeading: 'Gallery',
         galleryDesc: 'Interior photography of the barbershop, workstation, tools, and atmosphere at Majster Holič.',
+        galleryMoreLabel: 'MORE PHOTOS',
         locationLabel: 'LOCATION',
         locationHeading: 'Where to Find Us',
         locationP1: 'Majster Holič Barbershop is located at Palisády 23 in Bratislava.',
@@ -637,14 +639,13 @@ function initGsapMoments() {
       );
     }
 
-    const galleryItems = gsap.utils.toArray('.gallery__item');
-    galleryItems.forEach((item, i) => {
-      const shift = i % 2 === 0 ? 28 : 48;
+    const galleryGrid = document.querySelector('.gallery__grid');
+    if (galleryGrid) {
       gsap.fromTo(
-        item,
-        { y: shift },
+        galleryGrid,
+        { y: 28 },
         {
-          y: -shift,
+          y: -28,
           ease: 'none',
           scrollTrigger: {
             trigger: '#galeria',
@@ -654,7 +655,7 @@ function initGsapMoments() {
           }
         }
       );
-    });
+    }
 
     // 4e. Location (#kde-nas-najdes) — Blurred Text Blocks Parallax Over Fullscreen Map
     const locationInfo = document.querySelector('.location__info');

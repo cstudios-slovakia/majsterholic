@@ -624,10 +624,10 @@ button.photo-trigger:focus-visible .photo-frame img {
 .swiss-dialog[open] {
   opacity: 1;
   transform: translateY(0);
-}
-@starting-style {
-  opacity: 0;
-  transform: translateY(8px);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 .swiss-dialog::backdrop {
   background-color: rgba(12, 12, 11, 0.88);
@@ -636,9 +636,9 @@ button.photo-trigger:focus-visible .photo-frame img {
 }
 .swiss-dialog[open]::backdrop {
   opacity: 1;
-}
-@starting-style {
-  opacity: 0;
+  @starting-style {
+    opacity: 0;
+  }
 }
 .swiss-dialog__head {
   display: flex;
@@ -1307,15 +1307,78 @@ button.photo-trigger:focus-visible .photo-frame img {
     aspect-ratio: 4 / 3;
   }
 }
-@media (max-width: 639px) {
-  .gallery__item--1,
+@media (max-width: 767px) {
+  .gallery__item--1 {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
   .gallery__item--2,
-  .gallery__item--3,
+  .gallery__item--3 {
+    grid-column: span 6;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
   .gallery__item--4,
   .gallery__item--5 {
-    grid-column: 1 / -1;
-    aspect-ratio: 4 / 3;
+    display: none;
   }
+}
+.gallery__more {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  place-content: center;
+  place-items: center;
+  gap: 6px;
+  background-color: rgba(23, 22, 21, 0.68);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease;
+}
+.gallery__more--desktop {
+  display: flex;
+}
+@media (max-width: 767px) {
+  .gallery__more--desktop {
+    display: none;
+  }
+}
+.gallery__more--mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .gallery__more--mobile {
+    display: flex;
+  }
+}
+.gallery__more-count {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 110;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.gallery__more-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-mauve);
+}
+.photo-trigger:hover .gallery__more,
+.photo-trigger:focus-visible .gallery__more {
+  background-color: rgba(23, 22, 21, 0.8);
+}
+.photo-trigger:hover .gallery__more-count,
+.photo-trigger:focus-visible .gallery__more-count {
+  color: var(--accent-mauve);
+  transform: scale(1.04);
 }
 .gallery__lightbox-img {
   width: 100%;
