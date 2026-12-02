@@ -1,10 +1,7 @@
 /* ============================================================================
    MAJSTER HOLIČ — Bookio Reservation Widget Custom CSS (Dark Matte Carbon)
-   Paste everything below into: Bookio Admin -> Widget / Custom CSS
-
+   URL: https://majsterholic.sk/assets/css/bookio-custom.css
    Recommended Bookio Admin Widget Color: #D6C9CA (Pantone PMS 7632 C)
-   Works both inside majsterholic.sk's dark <dialog> modal (?hiddenHeader=true)
-   and on the standalone Bookio reservation URL.
    ============================================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap');
@@ -26,7 +23,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Base Canvas & Typography
+   1. Base Canvas & Typography (Overrides Bookio's * { color: #183138 })
    -------------------------------------------------------------------------- */
 html,
 body {
@@ -38,10 +35,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.service-widget,
+.service-widget * {
+  font-family: var(--mh-font-sans) !important;
+  color: var(--mh-text-primary);
+}
+
 .service-widget {
   background-color: var(--mh-bg-dark) !important;
   color: var(--mh-text-primary) !important;
-  font-family: var(--mh-font-sans) !important;
   padding-top: 24px !important;
   padding-bottom: 32px !important;
 }
@@ -54,7 +56,7 @@ body {
 .service-widget h1,
 .service-widget h2,
 .service-widget h3,
-.service-widget .header h3,
+.service-widget .header > h3,
 .radio-button-teal > div .font-xl strong {
   font-family: var(--mh-font-sans) !important;
   font-weight: 700 !important;
@@ -62,13 +64,13 @@ body {
   color: var(--mh-text-primary) !important;
 }
 
-.service-widget a {
-  color: var(--mh-accent-mauve);
+.service-widget a:not(.btn) {
+  color: var(--mh-accent-mauve) !important;
 }
 
-.service-widget a:hover,
-.service-widget a:focus-visible {
-  color: var(--mh-text-primary);
+.service-widget a:not(.btn):hover,
+.service-widget a:not(.btn):focus-visible {
+  color: var(--mh-text-primary) !important;
 }
 
 /* Section Headers */
@@ -81,6 +83,7 @@ body {
 .service-widget .required-data .header,
 .service-widget .customer-request .header,
 .service-widget .date-time .header,
+.service-widget .date-time .choose-date-time .header,
 .service-widget .personal-information .header,
 .service-widget .summary .header,
 .service-widget .gift-card-link .header {
@@ -117,6 +120,13 @@ body {
   color: var(--mh-accent-mauve) !important;
 }
 
+.navbar-bookio.widget .container .navbar-content .navbar-info .navbar-item > a#langSelector {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+  border-radius: 0 !important;
+  color: var(--mh-text-primary) !important;
+}
+
 .navbar-bookio.widget .dropdown-menu {
   background-color: var(--mh-bg-surface) !important;
   border: 1px solid var(--mh-border) !important;
@@ -139,24 +149,30 @@ body {
 .service-widget .widget-categories .category .category,
 .service-widget .widget-services .service,
 .service-widget .widget-workers .worker,
+.service-widget .choose-worker .widget-workers .worker .worker-item,
 .service-widget .widget-terms .term,
 .service-widget .choose-service .widget-services .service.selected,
 .service-widget .choose-worker .widget-workers .worker.selected,
 .service-widget .choose-terms .widget-terms .term.selected,
+.service-widget .date-time .choose-date-time .calendar .ui-calendar,
 .ui-calendar .ui-datepicker,
 .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev,
 .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next,
 .ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a,
 .service-widget .date-time .choose-date-time .widget-time .times .titles .title,
 .service-widget .date-time .choose-date-time .widget-time .times .hours .hour,
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .hours .hour.selected,
 .customer-info,
 .service-widget .personal-information .information .input-field .icon,
 .input-field .field input[type="text"],
 .input-field .field input[type="email"],
 .input-field .field input[type="tel"],
+.input-field .field phone-intl .intl-tel-input input,
 .input-field .field textarea,
 .field-with-icon,
 .select2-container .select2-choice,
+.select2-drop,
+.discount-coupon .discount-coupon-control,
 .service-widget .summary .summary-panel,
 .checkbox-button label,
 footer .content .buttons .button,
@@ -166,13 +182,41 @@ footer .content .buttons .button#create-res,
   border-radius: 0 !important;
 }
 
-.service-widget .step {
+.service-widget .step,
+.service-widget .widget-categories .step,
+.service-widget .choose-service .step,
+.service-widget .choose-terms .step,
+.service-widget .choose-worker .step,
+.service-widget .choose-items .step,
+.service-widget .choose-addons .step,
+.service-widget .required-data .step,
+.service-widget .customer-request .step,
+.service-widget .date-time .step,
+.service-widget .personal-information .step,
+.service-widget .participants-count .step {
   background-color: var(--mh-accent-mauve) !important;
   color: var(--mh-text-inverse) !important;
   border: 1px solid var(--mh-accent-mauve) !important;
   font-family: var(--mh-font-mono) !important;
   font-weight: 500 !important;
   opacity: 1 !important;
+}
+
+.service-widget .step span,
+.service-widget .widget-categories .step span,
+.service-widget .choose-service .step span,
+.service-widget .choose-terms .step span,
+.service-widget .choose-worker .step span,
+.service-widget .choose-items .step span,
+.service-widget .choose-addons .step span,
+.service-widget .required-data .step span,
+.service-widget .customer-request .step span,
+.service-widget .date-time .step span,
+.service-widget .personal-information .step span,
+.service-widget .participants-count .step span {
+  color: var(--mh-text-inverse) !important;
+  font-family: var(--mh-font-mono) !important;
+  font-weight: 600 !important;
 }
 
 .service-widget .base-choose .step-line,
@@ -210,6 +254,7 @@ footer .content .buttons .button#create-res,
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
+.service-widget .widget-categories widget-category.category .category .white-text,
 .service-widget .widget-categories .category .category .white-text,
 .service-widget .widget-categories .category .category .white-text a {
   color: var(--mh-text-primary) !important;
@@ -225,6 +270,7 @@ footer .content .buttons .button#create-res,
 
 .service-widget .widget-categories .category .category:hover .white-text,
 .service-widget .widget-categories .category .category:hover .white-text a,
+.service-widget .widget-categories widget-category.category .category.selected .white-text,
 .service-widget .widget-categories .category .category.selected .white-text,
 .service-widget .widget-categories .category .category.selected .white-text a {
   color: var(--mh-text-inverse) !important;
@@ -233,6 +279,10 @@ footer .content .buttons .button#create-res,
 .service-widget .widget-categories .sub-categories .category .category {
   background-color: var(--mh-bg-dark) !important;
   border: 1px solid var(--mh-border-strong) !important;
+}
+
+.service-widget .widget-categories .sub-categories .category .category .white-text {
+  color: var(--mh-text-primary) !important;
 }
 
 .service-widget .widget-services .service,
@@ -245,6 +295,15 @@ footer .content .buttons .button#create-res,
   color: var(--mh-text-primary) !important;
   margin-bottom: 10px !important;
   transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.service-widget .widget-services .service *,
+.service-widget .radio-button-teal,
+.service-widget .radio-button-teal > div,
+.service-widget .radio-button-teal > div .font-xl,
+.service-widget .radio-button-teal > div .font-xl span,
+.service-widget .radio-button-teal > div .font-xl strong {
+  color: var(--mh-text-primary) !important;
 }
 
 .service-widget .widget-services .service:hover,
@@ -274,9 +333,19 @@ footer .content .buttons .button#create-res,
 
 .service-widget .widget-services .service .price,
 .service-widget .choose-service .widget-services .service.selected .font-xl strong,
-.service-widget .choose-worker .widget-workers .worker.selected .name {
+.service-widget .choose-service .widget-services .service.selected .font-xl span {
   color: var(--mh-accent-mauve) !important;
   font-family: var(--mh-font-mono) !important;
+}
+
+/* Worker Cards (v2 overrides) */
+.service-widget .choose-worker .widget-workers .worker .worker-item {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+}
+
+.service-widget .choose-worker .widget-workers .worker.selected .worker-item {
+  border: 1px solid var(--mh-accent-mauve) !important;
 }
 
 .service-widget .choose-worker .widget-workers .worker .worker-item .name {
@@ -291,6 +360,7 @@ footer .content .buttons .button#create-res,
 }
 
 /* Radio buttons */
+.radio-button-teal label,
 .radio-button-teal input[type="radio"] + label {
   background-color: var(--mh-bg-dark) !important;
   border: 1px solid var(--mh-border-strong) !important;
@@ -299,6 +369,7 @@ footer .content .buttons .button#create-res,
 
 .radio-button-teal input[type="radio"]:checked + label {
   border-color: var(--mh-accent-mauve) !important;
+  background-color: var(--mh-bg-dark) !important;
 }
 
 .radio-button-teal input[type="radio"]:checked + label:before {
@@ -307,8 +378,9 @@ footer .content .buttons .button#create-res,
 }
 
 /* --------------------------------------------------------------------------
-   5. Datepicker & Time Slots
+   5. Datepicker & Time Slots (v2 high-specificity overrides)
    -------------------------------------------------------------------------- */
+.service-widget .date-time .choose-date-time .calendar .ui-calendar,
 .ui-calendar .ui-datepicker {
   background-color: var(--mh-bg-surface) !important;
   border: 1px solid var(--mh-border) !important;
@@ -321,8 +393,10 @@ footer .content .buttons .button#create-res,
   color: var(--mh-text-primary) !important;
 }
 
+.service-widget .date-time .choose-date-time .calendar .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-title,
 .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-title {
   color: var(--mh-text-primary) !important;
+  border-bottom-color: var(--mh-border) !important;
   font-family: var(--mh-font-sans) !important;
   font-weight: 700 !important;
 }
@@ -335,6 +409,8 @@ footer .content .buttons .button#create-res,
   opacity: 1 !important;
 }
 
+.service-widget .date-time .choose-date-time .calendar .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev::before,
+.service-widget .date-time .choose-date-time .calendar .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next::before,
 .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev:before,
 .ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next:before {
   color: var(--mh-accent-mauve) !important;
@@ -359,7 +435,8 @@ footer .content .buttons .button#create-res,
 }
 
 .ui-calendar .ui-datepicker .ui-datepicker-calendar thead,
-.ui-calendar .ui-datepicker .ui-datepicker-calendar thead th {
+.ui-calendar .ui-datepicker .ui-datepicker-calendar thead th,
+.ui-calendar .ui-datepicker .ui-datepicker-calendar thead th span {
   color: var(--mh-accent-mauve) !important;
   font-family: var(--mh-font-mono) !important;
   font-weight: 500 !important;
@@ -372,12 +449,14 @@ footer .content .buttons .button#create-res,
   border-color: var(--mh-border) !important;
 }
 
+.service-widget .date-time .choose-date-time .calendar .ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a,
 .ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-default {
   color: var(--mh-text-primary) !important;
   background-color: transparent !important;
   font-family: var(--mh-font-mono) !important;
 }
 
+.service-widget .date-time .choose-date-time .calendar .ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a:hover,
 .ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-default:hover {
   background-color: var(--mh-accent-mauve-soft) !important;
   color: var(--mh-text-primary) !important;
@@ -394,6 +473,7 @@ footer .content .buttons .button#create-res,
   border: 1px solid var(--mh-border-strong) !important;
 }
 
+.service-widget .date-time .choose-date-time .calendar .ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td.ui-datepicker-current-day a.ui-state-active,
 .ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td.ui-datepicker-current-day a.ui-state-active {
   background-color: var(--mh-accent-mauve) !important;
   color: var(--mh-text-inverse) !important;
@@ -402,6 +482,7 @@ footer .content .buttons .button#create-res,
 }
 
 /* Day Period Tabs & Time Slots */
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .title,
 .service-widget .date-time .choose-date-time .widget-time .times .titles .title {
   background-color: var(--mh-bg-surface) !important;
   color: var(--mh-text-secondary) !important;
@@ -421,6 +502,7 @@ footer .content .buttons .button#create-res,
   border-top: 1px solid var(--mh-border) !important;
 }
 
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .hours .hour:not(.wl-time),
 .service-widget .date-time .choose-date-time .widget-time .times .hours .hour {
   background-color: var(--mh-bg-surface) !important;
   color: var(--mh-text-primary) !important;
@@ -428,17 +510,25 @@ footer .content .buttons .button#create-res,
   font-family: var(--mh-font-mono) !important;
 }
 
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .hours .hour span,
 .service-widget .date-time .choose-date-time .widget-time .times .hours .hour span {
   color: inherit !important;
   font-family: var(--mh-font-mono) !important;
 }
 
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .hours .hour:hover,
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .hours .hour.selected,
 .service-widget .date-time .choose-date-time .widget-time .times .hours .hour:hover,
 .service-widget .date-time .choose-date-time .widget-time .times .hours .hour.selected {
   background-color: var(--mh-accent-mauve) !important;
   border-color: var(--mh-accent-mauve) !important;
   color: var(--mh-text-inverse) !important;
   opacity: 1 !important;
+}
+
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .hours .hour:hover span,
+.service-widget .date-time .choose-date-time .widget-time choose-time .times .hours .hour.selected span {
+  color: var(--mh-text-inverse) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -463,6 +553,7 @@ footer .content .buttons .button#create-res,
 .input-field .field input[type="text"],
 .input-field .field input[type="email"],
 .input-field .field input[type="tel"],
+.input-field .field phone-intl .intl-tel-input input,
 .input-field .field textarea,
 .field-with-icon,
 .select2-container .select2-choice {
@@ -488,7 +579,9 @@ footer .content .buttons .button#create-res,
 }
 
 .service-widget .personal-information .information .customer-info.highlighted .field input[type="text"],
+.input-field .field input:hover,
 .input-field .field input:focus,
+.input-field .field textarea:hover,
 .input-field .field textarea:focus {
   border-color: var(--mh-accent-mauve) !important;
   outline: none !important;
@@ -508,11 +601,21 @@ footer .content .buttons .button#create-res,
   border-color: var(--mh-text-inverse) !important;
 }
 
+.checkbox-button span,
+.service-widget .personal-information .information .checkbox-label {
+  color: var(--mh-text-secondary) !important;
+}
+
 /* --------------------------------------------------------------------------
    7. Summary Panel, Primary CTA, Confirmation & Loader
    -------------------------------------------------------------------------- */
 .service-widget .summary .sep {
   border-color: var(--mh-border) !important;
+}
+
+.service-widget .summary .summary-panel,
+.service-widget .summary .summary-panel * {
+  color: var(--mh-text-primary);
 }
 
 .service-widget .summary .summary-panel {
@@ -527,6 +630,10 @@ footer .content .buttons .button#create-res,
   color: var(--mh-accent-mauve) !important;
   font-family: var(--mh-font-mono) !important;
   opacity: 1 !important;
+}
+
+.service-widget .summary .summary-panel .pay-panel-payment .pay .bank-name {
+  color: var(--mh-text-secondary) !important;
 }
 
 .service-widget .summary .summary-panel .pay-panel-payment .pay.selected {
@@ -574,11 +681,13 @@ footer .content .buttons .button#create-res.disabled:hover {
 /* Confirmation Screen */
 .service-widget .confirmation,
 .service-widget .confirmation h1,
-.service-widget .confirmation .widget-wl-section {
+.service-widget .confirmation .widget-wl-section,
+.service-widget widget-confirm .confirmation .container .row:not(:first-child) div .widget-wl-section {
   color: var(--mh-text-primary) !important;
 }
 
-.service-widget .confirmation .widget-wl-subtext {
+.service-widget .confirmation .widget-wl-subtext,
+.service-widget widget-confirm .confirmation .container .row:first-child div:not([class*="leaflet"]) .widget-wl-subtext {
   color: var(--mh-text-secondary) !important;
   border-bottom-color: var(--mh-border) !important;
 }
@@ -594,7 +703,7 @@ footer .content .buttons .button#create-res.disabled:hover {
   color: var(--mh-text-inverse) !important;
 }
 
-/* Powered-by Footer (static dark bar instead of sticky white strip) */
+/* Powered-by Footer (static dark bar, lightened logo) */
 .service-widget .powered-by {
   position: static !important;
   background-color: var(--mh-bg-dark) !important;
@@ -608,6 +717,11 @@ footer .content .buttons .button#create-res.disabled:hover {
 .service-widget .powered-by span {
   color: var(--mh-text-secondary) !important;
   font-family: var(--mh-font-mono) !important;
+}
+
+.service-widget .powered-by a img {
+  filter: brightness(0) invert(0.75) !important;
+  opacity: 0.7;
 }
 
 /* Loading Spinner */
