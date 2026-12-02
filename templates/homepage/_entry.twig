@@ -999,43 +999,38 @@
        ===================================================================== -->
   <dialog
     id="bookio-dialog"
-    class="swiss-dialog"
+    class="swiss-dialog swiss-dialog--bookio"
     closedby="any"
     aria-labelledby="bookio-dialog-title"
   >
     <div class="swiss-dialog__head">
-      <span>BOOKIO</span>
+      <span id="bookio-dialog-title">MAJSTER HOLIČ · BOOKIO</span>
       <form method="dialog">
-        <button type="submit" class="swiss-dialog__close" x-text="t.dialogClose">Zavrieť</button>
+        <button type="submit" class="swiss-dialog__close" x-text="t.dialogClose">
+          {{ currentLang == 'en' ? 'Close' : 'Zavrieť' }}
+        </button>
       </form>
     </div>
-    <div class="swiss-dialog__body">
-      <div style="display: flex; flex-direction: column; gap: 20px;">
-        <h3 id="bookio-dialog-title" style="font-size: 1.5rem;" x-text="t.bookioModalTitle">Rezervácia termínu</h3>
-
-        <p class="muted" x-text="t.bookioModalDesc">
-          Online rezervácia prostredníctvom systému Bookio. Po doplnení odkazu na Bookio sa rezervačný formulár otvorí priamo.
-        </p>
-
-        <div style="border-top: 1px solid var(--border-grid); border-bottom: 1px solid var(--border-grid); padding: 16px 0; display: flex; justify-content: space-between; align-items: baseline;">
-          <span x-text="currentService.title">Strih + brada (kombo)</span>
-          <span class="mono" style="color: var(--accent-mauve);" x-text="currentService.price">40 €</span>
-        </div>
-
-        <div class="btn-row">
-          <a class="btn btn--primary" href="tel:+421911712525">
-            <span>0911 712 525</span>
-          </a>
-          <a
-            class="btn btn--secondary"
-            href="https://www.instagram.com/kuco_majsterholic/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>@KUCO_MAJSTERHOLIC</span>
-          </a>
-        </div>
+    <div class="swiss-dialog__body bookio-modal__body" x-ref="bookioBody">
+      <div class="bookio-modal__loader" x-show="!bookioReady" aria-live="polite">
+        <span class="bookio-modal__spinner" aria-hidden="true"></span>
+        <span x-text="t.bookioLoading">
+          {{ currentLang == 'en' ? 'Loading booking…' : 'Načítavam rezerváciu…' }}
+        </span>
       </div>
+      <iframe
+        id="bookio-iframe"
+        class="bookio-modal__frame"
+        :class="{ 'is-ready': bookioReady }"
+        x-ref="bookioIframe"
+        data-src="https://services.bookio.com/majster-holic/widget?lang={{ currentLang }}&hiddenHeader=true"
+        title="{{ currentLang == 'en' ? 'Majster Holič — Bookio Online Reservation' : 'Majster Holič — Online rezervácia Bookio' }}"
+        width="100%"
+        height="560"
+        frameborder="0"
+        scrolling="no"
+        onload="window.initBookioWidget && window.initBookioWidget()"
+      ></iframe>
     </div>
   </dialog>
 
@@ -1043,6 +1038,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="https://bookio-services-eu.s3.eu-central-1.amazonaws.com/assets/widget.bookio.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js" defer></script>
 </body>

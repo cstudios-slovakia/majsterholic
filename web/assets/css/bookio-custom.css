@@ -1,0 +1,628 @@
+/* ============================================================================
+   MAJSTER HOLIČ — Bookio Reservation Widget Custom CSS (Dark Matte Carbon)
+   Paste everything below into: Bookio Admin -> Widget / Custom CSS
+
+   Recommended Bookio Admin Widget Color: #D6C9CA (Pantone PMS 7632 C)
+   Works both inside majsterholic.sk's dark <dialog> modal (?hiddenHeader=true)
+   and on the standalone Bookio reservation URL.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --mh-bg-dark: #111010;
+  --mh-bg-surface: #171615;
+  --mh-bg-elevated: #1E1C1D;
+  --mh-border: #2D2A2B;
+  --mh-border-strong: #464142;
+  --mh-text-primary: #F2EFE9;
+  --mh-text-secondary: #9E9893;
+  --mh-text-muted: #5E595A;
+  --mh-text-inverse: #141313;
+  --mh-accent-mauve: #D6C9CA;
+  --mh-accent-mauve-soft: rgba(214, 201, 202, 0.14);
+  --mh-font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mh-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   1. Base Canvas & Typography
+   -------------------------------------------------------------------------- */
+html,
+body {
+  background-color: var(--mh-bg-dark) !important;
+  color: var(--mh-text-primary) !important;
+  font-family: var(--mh-font-sans) !important;
+  border-top: none !important;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.service-widget {
+  background-color: var(--mh-bg-dark) !important;
+  color: var(--mh-text-primary) !important;
+  font-family: var(--mh-font-sans) !important;
+  padding-top: 24px !important;
+  padding-bottom: 32px !important;
+}
+
+.service-widget .container {
+  background-color: transparent !important;
+  color: var(--mh-text-primary) !important;
+}
+
+.service-widget h1,
+.service-widget h2,
+.service-widget h3,
+.service-widget .header h3,
+.radio-button-teal > div .font-xl strong {
+  font-family: var(--mh-font-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--mh-text-primary) !important;
+}
+
+.service-widget a {
+  color: var(--mh-accent-mauve);
+}
+
+.service-widget a:hover,
+.service-widget a:focus-visible {
+  color: var(--mh-text-primary);
+}
+
+/* Section Headers */
+.service-widget .base-choose .header,
+.service-widget .choose-service .header,
+.service-widget .choose-worker .header,
+.service-widget .choose-items .header,
+.service-widget .choose-terms .header,
+.service-widget .choose-addons .header,
+.service-widget .required-data .header,
+.service-widget .customer-request .header,
+.service-widget .date-time .header,
+.service-widget .personal-information .header,
+.service-widget .summary .header,
+.service-widget .gift-card-link .header {
+  border-bottom: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-primary) !important;
+}
+
+.service-widget .header span,
+.service-widget .header small {
+  color: var(--mh-text-secondary) !important;
+  font-family: var(--mh-font-mono) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Standalone Top Navbar (kept cohesive on direct Bookio URL)
+   -------------------------------------------------------------------------- */
+.navbar-bookio.widget {
+  background-color: var(--mh-bg-dark) !important;
+  border-bottom: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-primary) !important;
+  box-shadow: none !important;
+}
+
+.navbar-bookio.widget .facility-name {
+  font-family: var(--mh-font-sans) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  color: var(--mh-text-primary) !important;
+}
+
+.navbar-bookio.widget .facility-web,
+.navbar-bookio.widget a {
+  font-family: var(--mh-font-mono) !important;
+  color: var(--mh-accent-mauve) !important;
+}
+
+.navbar-bookio.widget .dropdown-menu {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+  border-radius: 0 !important;
+}
+
+.navbar-bookio.widget .dropdown-menu > li > a {
+  color: var(--mh-text-primary) !important;
+}
+
+.navbar-bookio.widget .dropdown-menu > li > a:hover {
+  background-color: var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Sharp 0px Swiss Geometry & Step Indicators
+   -------------------------------------------------------------------------- */
+.service-widget .step,
+.service-widget .widget-categories .category .category,
+.service-widget .widget-services .service,
+.service-widget .widget-workers .worker,
+.service-widget .widget-terms .term,
+.service-widget .choose-service .widget-services .service.selected,
+.service-widget .choose-worker .widget-workers .worker.selected,
+.service-widget .choose-terms .widget-terms .term.selected,
+.ui-calendar .ui-datepicker,
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev,
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next,
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a,
+.service-widget .date-time .choose-date-time .widget-time .times .titles .title,
+.service-widget .date-time .choose-date-time .widget-time .times .hours .hour,
+.customer-info,
+.service-widget .personal-information .information .input-field .icon,
+.input-field .field input[type="text"],
+.input-field .field input[type="email"],
+.input-field .field input[type="tel"],
+.input-field .field textarea,
+.field-with-icon,
+.select2-container .select2-choice,
+.service-widget .summary .summary-panel,
+.checkbox-button label,
+footer .content .buttons .button,
+footer .content .buttons .button#create-res,
+.btn-teal,
+.confirmation .buttons .btn-teal-invert {
+  border-radius: 0 !important;
+}
+
+.service-widget .step {
+  background-color: var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+  border: 1px solid var(--mh-accent-mauve) !important;
+  font-family: var(--mh-font-mono) !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+
+.service-widget .base-choose .step-line,
+.service-widget .base-choose .step-line span,
+.service-widget .choose-service .step-line,
+.service-widget .choose-service .step-line span,
+.service-widget .choose-worker .step-line,
+.service-widget .choose-worker .step-line span,
+.service-widget .choose-items .step-line,
+.service-widget .choose-items .step-line span,
+.service-widget .choose-terms .step-line,
+.service-widget .choose-terms .step-line span,
+.service-widget .choose-addons .step-line,
+.service-widget .choose-addons .step-line span,
+.service-widget .required-data .step-line,
+.service-widget .required-data .step-line span,
+.service-widget .customer-request .step-line,
+.service-widget .customer-request .step-line span,
+.service-widget .date-time .choose-date-time .step-line,
+.service-widget .date-time .choose-date-time .step-line span,
+.service-widget .date-time .step-line-hour-1,
+.service-widget .participants-count .step-line,
+.service-widget .participants-count .step-line span {
+  border-color: var(--mh-border) !important;
+  border-width: 1px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Categories, Services & Worker Selection Cards
+   -------------------------------------------------------------------------- */
+.service-widget .widget-categories .category .category {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+  opacity: 1 !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.service-widget .widget-categories .category .category .white-text,
+.service-widget .widget-categories .category .category .white-text a {
+  color: var(--mh-text-primary) !important;
+  font-family: var(--mh-font-sans) !important;
+}
+
+.service-widget .widget-categories .category .category:hover,
+.service-widget .widget-categories .category .category.selected {
+  background-color: var(--mh-accent-mauve) !important;
+  border-color: var(--mh-accent-mauve) !important;
+  opacity: 1 !important;
+}
+
+.service-widget .widget-categories .category .category:hover .white-text,
+.service-widget .widget-categories .category .category:hover .white-text a,
+.service-widget .widget-categories .category .category.selected .white-text,
+.service-widget .widget-categories .category .category.selected .white-text a {
+  color: var(--mh-text-inverse) !important;
+}
+
+.service-widget .widget-categories .sub-categories .category .category {
+  background-color: var(--mh-bg-dark) !important;
+  border: 1px solid var(--mh-border-strong) !important;
+}
+
+.service-widget .widget-services .service,
+.service-widget .choose-worker .widget-workers .worker,
+.service-widget .choose-items .widget-workers .worker,
+.service-widget .choose-terms .widget-terms .term,
+.service-widget .participants-count .next-services .service {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-primary) !important;
+  margin-bottom: 10px !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.service-widget .widget-services .service:hover,
+.service-widget .choose-worker .widget-workers .worker:hover,
+.service-widget .choose-terms .widget-terms .term:hover {
+  border-color: var(--mh-border-strong) !important;
+  background-color: var(--mh-bg-elevated) !important;
+}
+
+.service-widget .choose-service .widget-services .service.selected,
+.service-widget .choose-worker .widget-workers .worker.selected,
+.service-widget .choose-terms .widget-terms .term.selected,
+.service-widget .participants-count .next-services .service.selected {
+  background-color: var(--mh-bg-elevated) !important;
+  border: 1px solid var(--mh-accent-mauve) !important;
+  color: var(--mh-text-primary) !important;
+  opacity: 1 !important;
+}
+
+.service-widget .widget-services .service .description,
+.service-widget .widget-services .service .time,
+.service-widget .widget-services .service .duration,
+.radio-button-teal > div .terms,
+.radio-button-teal > div .terms span {
+  color: var(--mh-text-secondary) !important;
+}
+
+.service-widget .widget-services .service .price,
+.service-widget .choose-service .widget-services .service.selected .font-xl strong,
+.service-widget .choose-worker .widget-workers .worker.selected .name {
+  color: var(--mh-accent-mauve) !important;
+  font-family: var(--mh-font-mono) !important;
+}
+
+.service-widget .choose-worker .widget-workers .worker .worker-item .name {
+  background-color: var(--mh-bg-surface) !important;
+  color: var(--mh-text-primary) !important;
+  border-top: 1px solid var(--mh-border) !important;
+}
+
+.service-widget .choose-worker .widget-workers .worker.selected .worker-item .name {
+  background-color: var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+}
+
+/* Radio buttons */
+.radio-button-teal input[type="radio"] + label {
+  background-color: var(--mh-bg-dark) !important;
+  border: 1px solid var(--mh-border-strong) !important;
+  opacity: 1 !important;
+}
+
+.radio-button-teal input[type="radio"]:checked + label {
+  border-color: var(--mh-accent-mauve) !important;
+}
+
+.radio-button-teal input[type="radio"]:checked + label:before {
+  background-color: var(--mh-accent-mauve) !important;
+  opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Datepicker & Time Slots
+   -------------------------------------------------------------------------- */
+.ui-calendar .ui-datepicker {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-primary) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-header {
+  background-color: var(--mh-bg-dark) !important;
+  border-bottom: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-primary) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-title {
+  color: var(--mh-text-primary) !important;
+  font-family: var(--mh-font-sans) !important;
+  font-weight: 700 !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev,
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+  color: var(--mh-accent-mauve) !important;
+  opacity: 1 !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev:before,
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next:before {
+  color: var(--mh-accent-mauve) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev:hover,
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next:hover {
+  background-color: var(--mh-accent-mauve) !important;
+  border-color: var(--mh-accent-mauve) !important;
+  opacity: 1 !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev:hover:before,
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next:hover:before {
+  color: var(--mh-text-inverse) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-prev.ui-state-disabled,
+.ui-calendar .ui-datepicker .ui-datepicker-header .ui-datepicker-next.ui-state-disabled {
+  background-color: var(--mh-bg-dark) !important;
+  opacity: 0.35 !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-calendar thead,
+.ui-calendar .ui-datepicker .ui-datepicker-calendar thead th {
+  color: var(--mh-accent-mauve) !important;
+  font-family: var(--mh-font-mono) !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody,
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr,
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td {
+  border-color: var(--mh-border) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-default {
+  color: var(--mh-text-primary) !important;
+  background-color: transparent !important;
+  font-family: var(--mh-font-mono) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-default:hover {
+  background-color: var(--mh-accent-mauve-soft) !important;
+  color: var(--mh-text-primary) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td span.ui-state-default,
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td.ui-datepicker-unselectable span,
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td a.ui-state-disabled {
+  color: var(--mh-text-muted) !important;
+  background-color: transparent !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td.ui-datepicker-today a {
+  border: 1px solid var(--mh-border-strong) !important;
+}
+
+.ui-calendar .ui-datepicker .ui-datepicker-calendar tbody tr td.ui-datepicker-current-day a.ui-state-active {
+  background-color: var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+/* Day Period Tabs & Time Slots */
+.service-widget .date-time .choose-date-time .widget-time .times .titles .title {
+  background-color: var(--mh-bg-surface) !important;
+  color: var(--mh-text-secondary) !important;
+  border: 1px solid var(--mh-border) !important;
+  font-family: var(--mh-font-mono) !important;
+  opacity: 1 !important;
+}
+
+.service-widget .date-time .choose-date-time .widget-time .times .titles .title.selected {
+  background-color: var(--mh-accent-mauve) !important;
+  border-color: var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+}
+
+.service-widget .date-time .choose-date-time .widget-time .times .hours {
+  background-color: var(--mh-bg-dark) !important;
+  border-top: 1px solid var(--mh-border) !important;
+}
+
+.service-widget .date-time .choose-date-time .widget-time .times .hours .hour {
+  background-color: var(--mh-bg-surface) !important;
+  color: var(--mh-text-primary) !important;
+  border: 1px solid var(--mh-border) !important;
+  font-family: var(--mh-font-mono) !important;
+}
+
+.service-widget .date-time .choose-date-time .widget-time .times .hours .hour span {
+  color: inherit !important;
+  font-family: var(--mh-font-mono) !important;
+}
+
+.service-widget .date-time .choose-date-time .widget-time .times .hours .hour:hover,
+.service-widget .date-time .choose-date-time .widget-time .times .hours .hour.selected {
+  background-color: var(--mh-accent-mauve) !important;
+  border-color: var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+  opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Personal Information Form Controls & Checkboxes
+   -------------------------------------------------------------------------- */
+.customer-info {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+}
+
+.service-widget .personal-information .information .input-field .icon,
+.field-with-icon i:first-child {
+  background-color: var(--mh-bg-elevated) !important;
+  border: 1px solid var(--mh-border) !important;
+  color: var(--mh-accent-mauve) !important;
+}
+
+.service-widget .personal-information .information .input-field .icon i {
+  color: var(--mh-accent-mauve) !important;
+}
+
+.input-field .field input[type="text"],
+.input-field .field input[type="email"],
+.input-field .field input[type="tel"],
+.input-field .field textarea,
+.field-with-icon,
+.select2-container .select2-choice {
+  background-color: var(--mh-bg-dark) !important;
+  border: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-primary) !important;
+  font-family: var(--mh-font-sans) !important;
+}
+
+.input-field .field input::placeholder,
+.input-field .field textarea::placeholder {
+  color: var(--mh-text-secondary) !important;
+  opacity: 1 !important;
+}
+
+.service-widget .personal-information .information .customer-info.highlighted .icon {
+  background-color: var(--mh-accent-mauve) !important;
+  border-color: var(--mh-accent-mauve) !important;
+}
+
+.service-widget .personal-information .information .customer-info.highlighted .icon i {
+  color: var(--mh-text-inverse) !important;
+}
+
+.service-widget .personal-information .information .customer-info.highlighted .field input[type="text"],
+.input-field .field input:focus,
+.input-field .field textarea:focus {
+  border-color: var(--mh-accent-mauve) !important;
+  outline: none !important;
+}
+
+.checkbox-button label {
+  background-color: var(--mh-bg-dark) !important;
+  border: 1px solid var(--mh-border-strong) !important;
+}
+
+.checkbox-button input[type="checkbox"]:checked + label {
+  background-color: var(--mh-accent-mauve) !important;
+  border-color: var(--mh-accent-mauve) !important;
+}
+
+.checkbox-button label:after {
+  border-color: var(--mh-text-inverse) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Summary Panel, Primary CTA, Confirmation & Loader
+   -------------------------------------------------------------------------- */
+.service-widget .summary .sep {
+  border-color: var(--mh-border) !important;
+}
+
+.service-widget .summary .summary-panel {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-primary) !important;
+}
+
+.service-widget .summary .summary-panel .sum-panel .name,
+.service-widget .summary .summary-panel .sum-price .price,
+.service-widget .summary .summary-panel .pay-panel-payment .pay.selected .bank-name {
+  color: var(--mh-accent-mauve) !important;
+  font-family: var(--mh-font-mono) !important;
+  opacity: 1 !important;
+}
+
+.service-widget .summary .summary-panel .pay-panel-payment .pay.selected {
+  border-color: var(--mh-accent-mauve) !important;
+  background-color: var(--mh-bg-elevated) !important;
+}
+
+footer .content .buttons .button {
+  background-color: var(--mh-bg-surface) !important;
+  border: 1px solid var(--mh-border-strong) !important;
+  color: var(--mh-text-primary) !important;
+  font-family: var(--mh-font-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+}
+
+footer .content .buttons .button#create-res,
+.btn-teal {
+  background-color: var(--mh-accent-mauve) !important;
+  border: 1px solid var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+  font-family: var(--mh-font-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  opacity: 1 !important;
+}
+
+footer .content .buttons .button#create-res:hover,
+.btn-teal:hover {
+  background-color: var(--mh-text-primary) !important;
+  border-color: var(--mh-text-primary) !important;
+  color: var(--mh-text-inverse) !important;
+}
+
+footer .content .buttons .button#create-res.disabled,
+footer .content .buttons .button#create-res.disabled:hover {
+  background-color: var(--mh-bg-elevated) !important;
+  border-color: var(--mh-border) !important;
+  color: var(--mh-text-secondary) !important;
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+
+/* Confirmation Screen */
+.service-widget .confirmation,
+.service-widget .confirmation h1,
+.service-widget .confirmation .widget-wl-section {
+  color: var(--mh-text-primary) !important;
+}
+
+.service-widget .confirmation .widget-wl-subtext {
+  color: var(--mh-text-secondary) !important;
+  border-bottom-color: var(--mh-border) !important;
+}
+
+.confirmation .buttons .btn-teal-invert {
+  background-color: transparent !important;
+  border: 1px solid var(--mh-accent-mauve) !important;
+  color: var(--mh-accent-mauve) !important;
+}
+
+.confirmation .buttons .btn-teal-invert:hover {
+  background-color: var(--mh-accent-mauve) !important;
+  color: var(--mh-text-inverse) !important;
+}
+
+/* Powered-by Footer (static dark bar instead of sticky white strip) */
+.service-widget .powered-by {
+  position: static !important;
+  background-color: var(--mh-bg-dark) !important;
+  border-top: 1px solid var(--mh-border) !important;
+  color: var(--mh-text-secondary) !important;
+  margin-top: 24px !important;
+  padding: 14px 0 !important;
+}
+
+.service-widget .powered-by a,
+.service-widget .powered-by span {
+  color: var(--mh-text-secondary) !important;
+  font-family: var(--mh-font-mono) !important;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  background-color: var(--mh-bg-dark) !important;
+}
+
+.loading-spinner .loader-wrapper .loader {
+  border-color: var(--mh-border) !important;
+  border-top-color: var(--mh-accent-mauve) !important;
+}
+
+.loading-spinner .loader-wrapper .loader-text {
+  color: var(--mh-text-secondary) !important;
+  font-family: var(--mh-font-mono) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

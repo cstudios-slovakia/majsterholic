@@ -68,6 +68,7 @@ document.addEventListener('alpine:init', () => {
         contactConnectLabel: 'Spojenie',
         contactBookingLabel: 'Rezervácia',
         dialogClose: 'Zavrieť',
+        bookioLoading: 'Načítavam rezerváciu…',
         bookioModalTitle: 'Rezervácia termínu',
         bookioModalDesc: 'Online rezervácia prostredníctvom systému Bookio. Po doplnení odkazu na Bookio sa rezervačný formulár otvorí priamo.'
       },
@@ -108,6 +109,7 @@ document.addEventListener('alpine:init', () => {
         contactConnectLabel: 'Contact',
         contactBookingLabel: 'Booking',
         dialogClose: 'Close',
+        bookioLoading: 'Loading booking…',
         bookioModalTitle: 'Book an Appointment',
         bookioModalDesc: 'Online booking via Bookio. Once the Bookio URL is connected, the booking calendar opens directly.'
       }
@@ -248,6 +250,9 @@ document.addEventListener('alpine:init', () => {
 
     activeGalleryIndex: 0,
     bookioUrl: '',
+    bookioMounted: false,
+    bookioReady: false,
+    bookioListenerBound: false,
 
     init() {
       document.documentElement.lang = this.lang;
@@ -261,7 +266,32 @@ document.addEventListener('alpine:init', () => {
         this.activeServiceIndex = 0;
       }
 
+      installBookioModalBridge();
+      this.bindDialogFallbacks();
       this.startReviewAutoplay();
+    },
+
+    bindDialogFallbacks() {
+      if ('closedBy' in HTMLDialogElement.prototype) return;
+
+      ['bookio-dialog', 'gallery-dialog'].forEach((id) => {
+        const dialog = document.getElementById(id);
+        if (!dialog || dialog.dataset.backdropBound === 'true') return;
+        dialog.dataset.backdropBound = 'true';
+
+        dialog.addEventListener('click', (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const isDialogContent = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (isDialogContent) return;
+          dialog.close();
+        });
+      });
     },
 
     setLang(nextLang) {
@@ -410,26 +440,39 @@ document.addEventListener('alpine:init', () => {
         if (idx !== -1) this.activeServiceIndex = idx;
       }
 
-      // 1. Check if the currently selected service in Craft's priceMatrix has its own bookioLink
-      const selectedLink = this.currentService && this.currentService.bookioLink
-        ? this.currentService.bookioLink.trim()
-        : '';
-      if (selectedLink) {
-        window.open(selectedLink, '_blank', 'noopener,noreferrer');
-        return;
-      }
-
-      // 2. Fall back to page-level Bookio URL if configured
-      if (this.bookioUrl) {
-        window.open(this.bookioUrl, '_blank', 'noopener,noreferrer');
-        return;
-      }
-
-      // 3. Otherwise open the native <dialog> Bookio modal
       const dialog = document.getElementById('bookio-dialog');
-      if (dialog && typeof dialog.showModal === 'function') {
-        dialog.showModal();
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+
+      installBookioModalBridge();
+
+      const iframe = this.$refs.bookioIframe || document.getElementById('bookio-iframe');
+      if (iframe && !this.bookioListenerBound) {
+        this.bookioListenerBound = true;
+        iframe.addEventListener('bookio:ready', () => {
+          this.bookioReady = true;
+        });
       }
+
+      if (iframe && !this.bookioMounted) {
+        this.bookioMounted = true;
+        if (typeof window.initBookioWidget === 'function') {
+          window.initBookioWidget();
+        }
+        iframe.addEventListener('load', () => {
+          if (typeof window.initBookioWidget === 'function') {
+            window.initBookioWidget();
+          }
+          setTimeout(() => {
+            this.bookioReady = true;
+          }, 350);
+        }, { once: true });
+
+        if (iframe.dataset.src && !iframe.getAttribute('src')) {
+          iframe.src = iframe.dataset.src;
+        }
+      }
+
+      dialog.showModal();
     },
 
     openLightbox(index) {
@@ -712,7 +755,53 @@ function initPalisadyMap() {
   L.marker(palisadyCoords, { icon: pinIcon }).addTo(map);
 }
 
+/**
+ * Modal-safe bridge for Bookio's widget.bookio.js:
+ * - Resizes #bookio-iframe cleanly on WIDGET_HEIGHT
+ * - Intercepts REQUEST_IFRAME_SCROLL so steps scroll inside .bookio-modal__body
+ *   instead of scrolling the background document behind <dialog>.
+ */
+let bookioBridgeInstalled = false;
+function installBookioModalBridge() {
+  if (bookioBridgeInstalled) return;
+  bookioBridgeInstalled = true;
+
+  let messageListenerAttached = false;
+
+  window.onBookioWidgetResize = function (event) {
+    if (!event || !event.data || typeof event.data !== 'object') return;
+    if (event.origin && !event.origin.includes('bookio.com')) return;
+
+    const iframe = document.getElementById('bookio-iframe');
+    if (!iframe) return;
+
+    if (event.data.type === 'WIDGET_HEIGHT') {
+      const nextHeight = parseInt(event.data.widgetHeight, 10);
+      if (!Number.isNaN(nextHeight) && nextHeight > 0) {
+        iframe.height = String(Math.max(nextHeight, 480));
+        iframe.dispatchEvent(new CustomEvent('bookio:ready', { bubbles: true }));
+      }
+    } else if (event.data.type === 'REQUEST_IFRAME_SCROLL') {
+      const modalBody = document.querySelector('#bookio-dialog .bookio-modal__body');
+      if (modalBody) {
+        const targetTop = Math.max(0, Number(event.data.scrollTo) || 0);
+        modalBody.scrollTo({
+          top: targetTop,
+          behavior: event.data.animated ? 'smooth' : 'auto'
+        });
+      }
+    }
+  };
+
+  window.initBookioWidget = function () {
+    if (messageListenerAttached) return;
+    messageListenerAttached = true;
+    window.addEventListener('message', window.onBookioWidgetResize, false);
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  installBookioModalBridge();
   initGsapMoments();
   initPalisadyMap();
 });

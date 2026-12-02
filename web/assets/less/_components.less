@@ -235,6 +235,10 @@ button.photo-trigger {
               display 0.2s allow-discrete,
               overlay 0.2s allow-discrete;
 
+  &:modal {
+    overscroll-behavior: contain;
+  }
+
   &[open] {
     opacity: 1;
     transform: translateY(0);
@@ -247,6 +251,8 @@ button.photo-trigger {
 
   &::backdrop {
     background-color: rgba(12, 12, 11, 0.88);
+    overflow: hidden;
+    overscroll-behavior: contain;
     opacity: 0;
     transition: opacity 0.2s ease-out,
                 display 0.2s allow-discrete,
@@ -306,5 +312,89 @@ button.photo-trigger {
     justify-content: space-between;
     padding: 14px 20px;
     border-top: 1px solid var(--border-grid);
+  }
+
+  &--bookio {
+    max-width: ~"min(94vw, 1000px)";
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swiss-dialog__head {
+      flex-shrink: 0;
+      background-color: var(--bg-dark);
+    }
+  }
+}
+
+.bookio-modal {
+  &__body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    background-color: var(--bg-dark);
+    min-height: 520px;
+
+    @media (max-width: 639px) {
+      padding: 0;
+      min-height: 460px;
+    }
+  }
+
+  &__frame {
+    display: block;
+    width: 100%;
+    min-height: 520px;
+    border: 0;
+    background-color: var(--bg-dark);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+
+    &.is-ready {
+      opacity: 1;
+    }
+
+    @media (max-width: 639px) {
+      min-height: 460px;
+    }
+  }
+
+  &__loader {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    place-content: center;
+    place-items: center;
+    gap: 14px;
+    background-color: var(--bg-dark);
+    font-family: var(--font-mono);
+    font-size: var(--t-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-mauve);
+    pointer-events: none;
+  }
+
+  &__spinner {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--border-grid);
+    border-top-color: var(--accent-mauve);
+    animation: bookio-spin 0.85s linear infinite;
+  }
+}
+
+@keyframes bookio-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
