@@ -247,7 +247,41 @@
     };
   </script>
 
-  <!-- Schema.org @graph Structured Data (BarberShop + Person + OfferCatalog + AggregateRating + Reviews + WebSite) -->
+  <!-- Google Consent Mode v2 Default (GDPR: Denied Until Explicit Opt-In) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
+
+  <!-- Schema.org @graph Structured Data (Google Rich Results: BarberShop + LocalBusiness + Logo + ReserveAction + WebSite + BreadcrumbList) -->
+  {% set minPrice = null %}
+  {% set maxPrice = null %}
+  {% if entry and entry.priceMatrix is defined and entry.priceMatrix.count() %}
+    {% for item in entry.priceMatrix.all() %}
+      {% set p = item.price ?? 0 %}
+      {% if p > 0 %}
+        {% if minPrice is null or p < minPrice %}{% set minPrice = p %}{% endif %}
+        {% if maxPrice is null or p > maxPrice %}{% set maxPrice = p %}{% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% set schemaPriceRange = (minPrice is not null and maxPrice is not null)
+    ? (minPrice|round(0, 'floor') ~ ' € - ' ~ maxPrice|round(0, 'floor') ~ ' €')
+    : '25 € - 45 €'
+  %}
+  {% set rasterLogoUrl = siteUrl('assets/img/logo-mh-badge.png', [], null, skSite ? skSite.id : null) %}
+  {% set cutoutImgUrl = siteUrl('assets/img/kuco-cutout.webp', [], null, skSite ? skSite.id : null) %}
+  {% set heroStudioUrl = siteUrl('assets/img/hero-studio.webp', [], null, skSite ? skSite.id : null) %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -261,16 +295,22 @@
         "slogan": {{ aboutQuote|json_encode|raw }},
         "url": "https://majsterholic.sk/",
         "telephone": "+421911712525",
-        "priceRange": "25 € - 40 €",
+        "priceRange": {{ schemaPriceRange|json_encode|raw }},
         "currenciesAccepted": "EUR",
         "paymentAccepted": "Cash, Credit Card",
         "image": [
           {{ ogImageUrl|json_encode|raw }},
-          {{ siteUrl('assets/img/kuco-cutout.webp', [], null, skSite ? skSite.id : null)|json_encode|raw }}
+          {{ heroStudioUrl|json_encode|raw }},
+          {{ cutoutImgUrl|json_encode|raw }}
         ],
         "logo": {
           "@type": "ImageObject",
-          "url": {{ siteUrl('assets/img/logo-mh-badge.svg', [], null, skSite ? skSite.id : null)|json_encode|raw }}
+          "@id": "https://majsterholic.sk/#logo",
+          "url": {{ rasterLogoUrl|json_encode|raw }},
+          "contentUrl": {{ rasterLogoUrl|json_encode|raw }},
+          "width": 512,
+          "height": 512,
+          "caption": {{ siteName|json_encode|raw }}
         },
         "founder": {
           "@type": "Person",
@@ -278,6 +318,8 @@
           "name": "Jakub Kucek",
           "alternateName": "Kuco",
           "jobTitle": "Master Barber & Founder",
+          "image": {{ cutoutImgUrl|json_encode|raw }},
+          "worksFor": { "@id": "https://majsterholic.sk/#barbershop" },
           "description": "Zakladateľ barbershopu Majster Holič v Bratislave s viac ako 10-ročnou praxou, patriaci k prvej generácii moderných barberov na Slovensku.",
           "knowsAbout": [
             "Men's Haircuts",
@@ -309,8 +351,25 @@
         },
         "knowsLanguage": ["sk", "en"],
         "sameAs": [
-          "https://www.instagram.com/kuco_majsterholic/"
+          "https://www.instagram.com/kuco_majsterholic/",
+          "https://services.bookio.com/majster-holic/widget"
         ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": {{ ('https://services.bookio.com/majster-holic/widget?lang=' ~ currentLang)|json_encode|raw }},
+            "inLanguage": {{ (currentLang == 'en' ? 'en-US' : 'sk-SK')|json_encode|raw }},
+            "actionPlatform": [
+              "https://schema.org/DesktopWebPlatform",
+              "https://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "Reservation",
+            "name": {{ (currentLang == 'en' ? 'Barbershop Appointment — Majster Holič' : 'Rezervácia termínu — Majster Holič')|json_encode|raw }}
+          }
+        },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": {{ (currentLang == 'en' ? 'Barber Services — Majster Holič' : 'Cenník služieb — Majster Holič')|json_encode|raw }},
@@ -385,6 +444,7 @@
         "@id": "https://majsterholic.sk/#website",
         "url": "https://majsterholic.sk/",
         "name": {{ siteName|json_encode|raw }},
+        "alternateName": ["majsterholic.sk", "Kuco — Majster Holič"],
         "publisher": { "@id": "https://majsterholic.sk/#barbershop" },
         "inLanguage": ["sk-SK", "en-US"]
       },
@@ -396,6 +456,7 @@
         "description": {{ seoDesc|json_encode|raw }},
         "isPartOf": { "@id": "https://majsterholic.sk/#website" },
         "about": { "@id": "https://majsterholic.sk/#barbershop" },
+        "breadcrumb": { "@id": {{ (canonicalUrl ~ '#breadcrumb')|json_encode|raw }} },
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": {{ ogImageUrl|json_encode|raw }},
@@ -403,6 +464,24 @@
           "height": 630
         },
         "inLanguage": {{ (currentLang == 'en' ? 'en-US' : 'sk-SK')|json_encode|raw }}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": {{ (canonicalUrl ~ '#breadcrumb')|json_encode|raw }},
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": {{ siteName|json_encode|raw }},
+            "item": "https://majsterholic.sk/"
+          }{% if currentLang == 'en' %},
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "English",
+            "item": {{ enUrl|json_encode|raw }}
+          }{% endif %}
+        ]
       }
     ]
   }
@@ -938,6 +1017,14 @@
         <span>&copy; 2026 {{ siteName }} — Palisády 23, Bratislava</span>
         <div class="closing__legal-right">
           <span>Jakub „Kuco“ Kucek</span>
+          <button
+            type="button"
+            class="closing__cookie-btn"
+            @click="openCookieSettings()"
+            x-text="t.cookieFooterBtn"
+          >
+            {{ currentLang == 'en' ? 'Cookies' : 'Cookies' }}
+          </button>
           <div class="closing__lang" role="group" :aria-label="t.langAria">
             <a
               href="{{ skUrl }}"
@@ -1031,6 +1118,123 @@
         scrolling="no"
         onload="window.initBookioWidget && window.initBookioWidget()"
       ></iframe>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       GDPR COOKIE CONSENT BANNER (FLOATING ARCHITECTURAL CARD)
+       ===================================================================== -->
+  <aside
+    id="cookie-banner"
+    class="cookie-banner"
+    role="region"
+    :aria-label="t.cookieBannerAria"
+    x-show="cookieBannerVisible"
+    x-cloak
+  >
+    <div class="cookie-banner__head">
+      <span class="cookie-banner__badge">COOKIES · GDPR</span>
+    </div>
+    <p class="cookie-banner__text" x-text="t.cookieBannerText">
+      {{ currentLang == 'en'
+        ? 'We use strictly necessary cookies for site operation and optional cookies for external embeds and anonymous analytics. You can accept, reject, or customize your preferences at any time.'
+        : 'Používame nevyhnutné cookies na chod stránky a voliteľné cookies na externé prvky a anonymnú analytiku. Svoje preferencie môžete kedykoľvek prijať, odmietnuť alebo upraviť.' }}
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="cookie-banner__btn cookie-banner__btn--equal" @click="rejectAllCookies()" x-text="t.cookieRejectAll">
+        {{ currentLang == 'en' ? 'Reject all' : 'Odmietnuť všetko' }}
+      </button>
+      <button type="button" class="cookie-banner__btn cookie-banner__btn--equal cookie-banner__btn--accept" @click="acceptAllCookies()" x-text="t.cookieAcceptAll">
+        {{ currentLang == 'en' ? 'Accept all' : 'Prijať všetko' }}
+      </button>
+    </div>
+    <button type="button" class="cookie-banner__settings-link" @click="openCookieSettings()" x-text="t.cookieCustomize">
+      {{ currentLang == 'en' ? 'Customize preferences' : 'Nastavenia preferencií' }}
+    </button>
+  </aside>
+
+  <!-- =====================================================================
+       NATIVE <dialog> 3: GDPR COOKIE PREFERENCES
+       ===================================================================== -->
+  <dialog
+    id="cookie-dialog"
+    class="swiss-dialog swiss-dialog--cookie"
+    closedby="any"
+    aria-labelledby="cookie-dialog-title"
+  >
+    <div class="swiss-dialog__head">
+      <span id="cookie-dialog-title" x-text="t.cookieDialogTitle">
+        {{ currentLang == 'en' ? 'COOKIE PREFERENCES · GDPR' : 'NASTAVENIA COOKIES · GDPR' }}
+      </span>
+      <form method="dialog">
+        <button type="submit" class="swiss-dialog__close" x-text="t.dialogClose">
+          {{ currentLang == 'en' ? 'Close' : 'Zavrieť' }}
+        </button>
+      </form>
+    </div>
+    <div class="swiss-dialog__body cookie-prefs">
+      <p class="cookie-prefs__intro" x-text="t.cookieDialogIntro">
+        {{ currentLang == 'en'
+          ? 'Manage your privacy preferences below. Strictly necessary cookies remain active so the website functions properly.'
+          : 'Upravte si preferencie ochrany súkromia nižšie. Nevyhnutné cookies zostávajú aktívne pre správne fungovanie webu.' }}
+      </p>
+
+      <div class="cookie-prefs__list">
+        <div class="cookie-prefs__item">
+          <div class="cookie-prefs__info">
+            <strong x-text="t.cookieCatNecessaryTitle">{{ currentLang == 'en' ? 'Strictly Necessary' : 'Nevyhnutné' }}</strong>
+            <p x-text="t.cookieCatNecessaryDesc">
+              {{ currentLang == 'en'
+                ? 'Language preference, security, and saving your cookie consent choice.'
+                : 'Výber jazyka, bezpečnosť a uloženie vášho nastavenia cookies.' }}
+            </p>
+          </div>
+          <span class="cookie-prefs__locked" x-text="t.cookieAlwaysActive">
+            {{ currentLang == 'en' ? 'Always on' : 'Vždy aktívne' }}
+          </span>
+        </div>
+
+        <label class="cookie-prefs__item cookie-prefs__item--toggle">
+          <div class="cookie-prefs__info">
+            <strong x-text="t.cookieCatFunctionalTitle">{{ currentLang == 'en' ? 'Functional & External Embeds' : 'Funkčné a externé prvky' }}</strong>
+            <p x-text="t.cookieCatFunctionalDesc">
+              {{ currentLang == 'en'
+                ? 'Interactive map tiles (OpenStreetMap) and Bookio reservation preferences.'
+                : 'Interaktívna mapa (OpenStreetMap) a preferencie rezervačného systému Bookio.' }}
+            </p>
+          </div>
+          <span class="cookie-switch">
+            <input type="checkbox" x-model="cookieConsent.functional">
+            <span class="cookie-switch__track" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <label class="cookie-prefs__item cookie-prefs__item--toggle">
+          <div class="cookie-prefs__info">
+            <strong x-text="t.cookieCatAnalyticsTitle">{{ currentLang == 'en' ? 'Analytics & Marketing' : 'Analytické a marketingové' }}</strong>
+            <p x-text="t.cookieCatAnalyticsDesc">
+              {{ currentLang == 'en'
+                ? 'Anonymous traffic measurement and Google Consent Mode v2 signals (off by default).'
+                : 'Anonymné meranie návštevnosti a signály Google Consent Mode v2 (predvolene vypnuté).' }}
+            </p>
+          </div>
+          <span class="cookie-switch">
+            <input type="checkbox" x-model="cookieConsent.analytics">
+            <span class="cookie-switch__track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+    <div class="swiss-dialog__foot cookie-prefs__foot">
+      <button type="button" class="cookie-banner__btn cookie-banner__btn--equal" @click="rejectAllCookies()" x-text="t.cookieRejectAll">
+        {{ currentLang == 'en' ? 'Reject all' : 'Odmietnuť všetko' }}
+      </button>
+      <button type="button" class="cookie-banner__btn cookie-banner__btn--equal cookie-banner__btn--save" @click="saveCookiePreferences()" x-text="t.cookieSave">
+        {{ currentLang == 'en' ? 'Save preferences' : 'Uložiť nastavenia' }}
+      </button>
+      <button type="button" class="cookie-banner__btn cookie-banner__btn--equal cookie-banner__btn--accept" @click="acceptAllCookies()" x-text="t.cookieAcceptAll">
+        {{ currentLang == 'en' ? 'Accept all' : 'Prijať všetko' }}
+      </button>
     </div>
   </dialog>
 

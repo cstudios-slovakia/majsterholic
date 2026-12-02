@@ -70,7 +70,23 @@ document.addEventListener('alpine:init', () => {
         dialogClose: 'Zavrieť',
         bookioLoading: 'Načítavam rezerváciu…',
         bookioModalTitle: 'Rezervácia termínu',
-        bookioModalDesc: 'Online rezervácia prostredníctvom systému Bookio. Po doplnení odkazu na Bookio sa rezervačný formulár otvorí priamo.'
+        bookioModalDesc: 'Online rezervácia prostredníctvom systému Bookio. Po doplnení odkazu na Bookio sa rezervačný formulár otvorí priamo.',
+        cookieBannerAria: 'Súhlas so súbormi cookies',
+        cookieBannerText: 'Používame nevyhnutné cookies na chod stránky a voliteľné cookies na externé prvky a anonymnú analytiku. Svoje preferencie môžete kedykoľvek prijať, odmietnuť alebo upraviť.',
+        cookieAcceptAll: 'Prijať všetko',
+        cookieRejectAll: 'Odmietnuť všetko',
+        cookieCustomize: 'Nastavenia preferencií',
+        cookieSave: 'Uložiť nastavenia',
+        cookieDialogTitle: 'NASTAVENIA COOKIES · GDPR',
+        cookieDialogIntro: 'Upravte si preferencie ochrany súkromia nižšie. Nevyhnutné cookies zostávajú aktívne pre správne fungovanie webu.',
+        cookieCatNecessaryTitle: 'Nevyhnutné',
+        cookieCatNecessaryDesc: 'Výber jazyka, bezpečnosť a uloženie vášho nastavenia cookies.',
+        cookieAlwaysActive: 'Vždy aktívne',
+        cookieCatFunctionalTitle: 'Funkčné a externé prvky',
+        cookieCatFunctionalDesc: 'Interaktívna mapa (OpenStreetMap) a preferencie rezervačného systému Bookio.',
+        cookieCatAnalyticsTitle: 'Analytické a marketingové',
+        cookieCatAnalyticsDesc: 'Anonymné meranie návštevnosti a signály Google Consent Mode v2 (predvolene vypnuté).',
+        cookieFooterBtn: 'Cookies'
       },
       en: {
         skipLink: 'Skip to main content',
@@ -111,7 +127,23 @@ document.addEventListener('alpine:init', () => {
         dialogClose: 'Close',
         bookioLoading: 'Loading booking…',
         bookioModalTitle: 'Book an Appointment',
-        bookioModalDesc: 'Online booking via Bookio. Once the Bookio URL is connected, the booking calendar opens directly.'
+        bookioModalDesc: 'Online booking via Bookio. Once the Bookio URL is connected, the booking calendar opens directly.',
+        cookieBannerAria: 'Cookie consent notice',
+        cookieBannerText: 'We use strictly necessary cookies for site operation and optional cookies for external embeds and anonymous analytics. You can accept, reject, or customize your preferences at any time.',
+        cookieAcceptAll: 'Accept all',
+        cookieRejectAll: 'Reject all',
+        cookieCustomize: 'Customize preferences',
+        cookieSave: 'Save preferences',
+        cookieDialogTitle: 'COOKIE PREFERENCES · GDPR',
+        cookieDialogIntro: 'Manage your privacy preferences below. Strictly necessary cookies remain active so the website functions properly.',
+        cookieCatNecessaryTitle: 'Strictly Necessary',
+        cookieCatNecessaryDesc: 'Language preference, security, and saving your cookie consent choice.',
+        cookieAlwaysActive: 'Always on',
+        cookieCatFunctionalTitle: 'Functional & External Embeds',
+        cookieCatFunctionalDesc: 'Interactive map tiles (OpenStreetMap) and Bookio reservation preferences.',
+        cookieCatAnalyticsTitle: 'Analytics & Marketing',
+        cookieCatAnalyticsDesc: 'Anonymous traffic measurement and Google Consent Mode v2 signals (off by default).',
+        cookieFooterBtn: 'Cookies'
       }
     },
 
@@ -253,6 +285,12 @@ document.addEventListener('alpine:init', () => {
     bookioMounted: false,
     bookioReady: false,
     bookioListenerBound: false,
+    cookieBannerVisible: false,
+    cookieConsent: {
+      necessary: true,
+      functional: false,
+      analytics: false
+    },
 
     init() {
       document.documentElement.lang = this.lang;
@@ -268,13 +306,14 @@ document.addEventListener('alpine:init', () => {
 
       installBookioModalBridge();
       this.bindDialogFallbacks();
+      this.initCookieConsent();
       this.startReviewAutoplay();
     },
 
     bindDialogFallbacks() {
       if ('closedBy' in HTMLDialogElement.prototype) return;
 
-      ['bookio-dialog', 'gallery-dialog'].forEach((id) => {
+      ['bookio-dialog', 'gallery-dialog', 'cookie-dialog'].forEach((id) => {
         const dialog = document.getElementById(id);
         if (!dialog || dialog.dataset.backdropBound === 'true') return;
         dialog.dataset.backdropBound = 'true';
@@ -292,6 +331,89 @@ document.addEventListener('alpine:init', () => {
           dialog.close();
         });
       });
+    },
+
+    initCookieConsent() {
+      try {
+        const raw = localStorage.getItem('mh_cookie_consent_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.version === 1) {
+            this.cookieConsent = {
+              necessary: true,
+              functional: Boolean(parsed.functional),
+              analytics: Boolean(parsed.analytics)
+            };
+            this.cookieBannerVisible = false;
+            this.applyConsentSignals(this.cookieConsent);
+            return;
+          }
+        }
+      } catch (_) {
+        // Ignore malformed stored value and re-prompt
+      }
+      this.cookieBannerVisible = true;
+    },
+
+    persistCookieConsent(nextConsent) {
+      const saved = {
+        necessary: true,
+        functional: Boolean(nextConsent.functional),
+        analytics: Boolean(nextConsent.analytics),
+        version: 1,
+        updatedAt: new Date().toISOString()
+      };
+      this.cookieConsent = {
+        necessary: true,
+        functional: saved.functional,
+        analytics: saved.analytics
+      };
+      try {
+        localStorage.setItem('mh_cookie_consent_v1', JSON.stringify(saved));
+      } catch (_) {
+        // Ignore storage errors in restricted browsing modes
+      }
+      this.cookieBannerVisible = false;
+
+      const dialog = document.getElementById('cookie-dialog');
+      if (dialog && dialog.open) {
+        dialog.close();
+      }
+      this.applyConsentSignals(saved);
+    },
+
+    acceptAllCookies() {
+      this.persistCookieConsent({ necessary: true, functional: true, analytics: true });
+    },
+
+    rejectAllCookies() {
+      this.persistCookieConsent({ necessary: true, functional: false, analytics: false });
+    },
+
+    saveCookiePreferences() {
+      this.persistCookieConsent(this.cookieConsent);
+    },
+
+    openCookieSettings() {
+      const dialog = document.getElementById('cookie-dialog');
+      if (dialog && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+    },
+
+    applyConsentSignals(consent) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          ad_storage: consent.analytics ? 'granted' : 'denied',
+          ad_user_data: consent.analytics ? 'granted' : 'denied',
+          ad_personalization: consent.analytics ? 'granted' : 'denied',
+          analytics_storage: consent.analytics ? 'granted' : 'denied',
+          functionality_storage: consent.functional ? 'granted' : 'denied',
+          personalization_storage: consent.functional ? 'granted' : 'denied',
+          security_storage: 'granted'
+        });
+      }
+      window.dispatchEvent(new CustomEvent('mh:consent-updated', { detail: consent }));
     },
 
     setLang(nextLang) {
@@ -509,16 +631,17 @@ function initGsapMoments() {
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // 1. Hero Entrance Stagger
+    // 1. Hero Entrance Stagger (Blur-to-sharp reveal on titles & hero items)
     const heroItems = gsap.utils.toArray('[data-hero-enter]');
     if (heroItems.length) {
       gsap.from(heroItems, {
-        y: 26,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'all'
+        filter: 'blur(20px)',
+        y: 20,
+        duration: 1,
+        stagger: 0.12,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform,filter'
       });
     }
 
@@ -552,15 +675,34 @@ function initGsapMoments() {
       });
     }
 
-    // 3. Section Appear Animations (Animated on section .wrap so there is zero conflict with child parallax tweens)
+    // 3. Section & Title Blur-to-Sharp Appear Animations
+    const titleTargets = gsap.utils.toArray(
+      '#o-mne .about__quote, #cennik h2, #recenzie h2, #galeria h2, #kde-nas-najdes h2, #kde-nas-najdes .location__address, #kontakt .closing__brand-wordmark'
+    );
+    titleTargets.forEach((titleEl) => {
+      gsap.from(titleEl, {
+        opacity: 0,
+        filter: 'blur(20px)',
+        y: 20,
+        duration: 1,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform,filter',
+        scrollTrigger: {
+          trigger: titleEl,
+          start: 'top 90%',
+          once: true
+        }
+      });
+    });
+
     const sections = gsap.utils.toArray('#o-mne, #cennik, #recenzie, #galeria, #kde-nas-najdes, #kontakt');
     sections.forEach((sec) => {
       const wrap = sec.querySelector('.wrap');
       if (!wrap) return;
       gsap.from(wrap, {
-        y: 28,
+        y: 20,
         opacity: 0,
-        duration: 0.55,
+        duration: 0.65,
         ease: 'power2.out',
         clearProps: 'opacity,transform',
         scrollTrigger: {
