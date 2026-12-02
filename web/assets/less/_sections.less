@@ -3,6 +3,19 @@
 // ==========================================================================
 
 /* 00 — FOGGY BARBERSHOP MIRROR HERO SECTION (#top) */
+@keyframes mh-hero-enter {
+  from {
+    opacity: 0.01;
+    filter: blur(18px);
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -194,6 +207,33 @@
       font-weight: 500;
     }
   }
+
+  /* Pure CSS hero blur-to-sharp entrance (starts immediately at FCP without waiting for deferred JS) */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero-enter] {
+      animation: mh-hero-enter 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    &__meta[data-hero-enter] {
+      animation-delay: 0.02s;
+    }
+
+    &__lang[data-hero-enter] {
+      animation-delay: 0.05s;
+    }
+
+    &__brand[data-hero-enter] {
+      animation-delay: 0.1s;
+    }
+
+    &__lead[data-hero-enter] {
+      animation-delay: 0.2s;
+    }
+
+    .btn-row[data-hero-enter] {
+      animation-delay: 0.3s;
+    }
+  }
 }
 
 /* 01 — O MNE SECTION (DESKTOP: CUTOUT LEFT + STORY RIGHT | MOBILE: STORY FIRST + CUTOUT UNDERNEATH) */
@@ -354,25 +394,49 @@
   }
 
   &__row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-4);
-    padding: 24px 0;
     border-bottom: 1px solid var(--border-mauve);
-    cursor: pointer;
-    transition: padding-left 0.2s ease, border-color 0.2s ease;
+    transition: border-color 0.2s ease;
+
+    &-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      padding: 24px 0;
+      text-align: left;
+      cursor: pointer;
+      transition: padding-left 0.2s ease;
+    }
 
     &:hover,
     &.is-active {
-      padding-left: 14px;
       border-bottom-color: var(--text-inverse);
+
+      .pricing__row-btn {
+        padding-left: 14px;
+      }
 
       .pricing__row-title {
         color: var(--text-inverse);
         font-weight: 600;
       }
 
+      .pricing__row-price {
+        color: var(--text-inverse);
+      }
+
+      .pricing__row-arrow {
+        color: var(--text-inverse);
+        border-color: var(--text-inverse);
+        transform: translateX(4px);
+      }
+    }
+
+    &-btn:focus-visible {
+      padding-left: 14px;
+
+      .pricing__row-title,
       .pricing__row-price {
         color: var(--text-inverse);
       }

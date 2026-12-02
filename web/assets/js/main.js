@@ -54,16 +54,22 @@ document.addEventListener('alpine:init', () => {
         bookingDesc: 'Online rezervácia prostredníctvom systému Bookio.',
         reviewsLabel: 'HODNOTENIA KLIENTOV · 5.0 ★',
         reviewsHeading: 'Recenzie',
+        reviewsNavAria: 'Posunúť recenzie',
+        reviewsTrackAria: 'Posuvný zoznam recenzií',
         reviewsPrevAria: 'Predchádzajúce recenzie',
         reviewsNextAria: 'Ďalšie recenzie',
         galleryLabel: 'PRIESTOR',
         galleryHeading: 'Galéria',
         galleryDesc: 'Galéria s fotografiami interiéru barbershopu, pracovného priestoru, detailov a celkovej atmosféry Majster Holič.',
         galleryMoreLabel: 'ĎALŠIE FOTO',
+        galleryDialogAria: 'Prehliadač fotografií galérie',
+        galleryPrevAria: 'Predchádzajúca fotografia',
+        galleryNextAria: 'Ďalšia fotografia',
         locationLabel: 'LOKALITA',
         locationHeading: 'Kde nás nájdeš',
         locationP1: 'Barbershop Majster Holič sa nachádza v Bratislave na adrese Palisády 23.',
         locationP2: 'Nájdeš nás hneď oproti škole Milana Hodžu.',
+        mapAria: 'Mapa s presnou polohou barbershopu Majster Holič na adrese Palisády 23, Bratislava',
         openMapsCta: 'OTVORIŤ V GOOGLE MAPS',
         contactConnectLabel: 'Spojenie',
         contactBookingLabel: 'Rezervácia',
@@ -111,16 +117,22 @@ document.addEventListener('alpine:init', () => {
         bookingDesc: 'Online appointment booking powered by Bookio.',
         reviewsLabel: 'CLIENT REVIEWS · 5.0 ★',
         reviewsHeading: 'Reviews',
+        reviewsNavAria: 'Scroll reviews',
+        reviewsTrackAria: 'Scrollable list of client reviews',
         reviewsPrevAria: 'Previous reviews',
         reviewsNextAria: 'Next reviews',
         galleryLabel: 'THE SPACE',
         galleryHeading: 'Gallery',
         galleryDesc: 'Interior photography of the barbershop, workstation, tools, and atmosphere at Majster Holič.',
         galleryMoreLabel: 'MORE PHOTOS',
+        galleryDialogAria: 'Gallery photo viewer',
+        galleryPrevAria: 'Previous photo',
+        galleryNextAria: 'Next photo',
         locationLabel: 'LOCATION',
         locationHeading: 'Where to Find Us',
         locationP1: 'Majster Holič Barbershop is located at Palisády 23 in Bratislava.',
         locationP2: 'You will find us right across from the Milan Hodža School.',
+        mapAria: 'Map showing the exact location of Majster Holič barbershop at Palisády 23, Bratislava',
         openMapsCta: 'OPEN IN GOOGLE MAPS',
         contactConnectLabel: 'Contact',
         contactBookingLabel: 'Booking',
@@ -622,32 +634,14 @@ document.addEventListener('alpine:init', () => {
  * - Crisp appear animations as sections enter the viewport
  */
 function initGsapMoments() {
-  if (typeof window.gsap === 'undefined') return;
+  if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
 
-  if (typeof window.ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-  }
+  gsap.registerPlugin(ScrollTrigger);
 
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // 1. Hero Entrance Stagger (Blur-to-sharp reveal on titles & hero items)
-    const heroItems = gsap.utils.toArray('[data-hero-enter]');
-    if (heroItems.length) {
-      gsap.from(heroItems, {
-        opacity: 0,
-        filter: 'blur(20px)',
-        y: 20,
-        duration: 1,
-        stagger: 0.12,
-        ease: 'power2.out',
-        clearProps: 'opacity,transform,filter'
-      });
-    }
-
-    if (typeof ScrollTrigger === 'undefined') return;
-
-    // 2. Hero Mirror Depth Parallax on Scroll (More pronounced)
+    // 1. Hero Mirror Depth Parallax on Scroll (Entrance blur-in runs purely in CSS at FCP)
     const heroMirror = document.querySelector('.hero__mirror');
     const heroCenter = document.querySelector('.hero__center');
     if (heroMirror && heroCenter) {
@@ -864,11 +858,36 @@ function initGsapMoments() {
 }
 
 /**
- * Custom Dark Monochrome Leaflet Map for Palisády 23, Bratislava
+ * Custom Dark Monochrome Leaflet Map for Palisády 23, Bratislava (Lazy-loaded near viewport)
  */
+let leafletLoadPromise = null;
+function loadLeafletAssets() {
+  if (typeof window.L !== 'undefined') return Promise.resolve();
+  if (leafletLoadPromise) return leafletLoadPromise;
+
+  leafletLoadPromise = new Promise((resolve, reject) => {
+    if (!document.querySelector('link[href*="/assets/vendor/leaflet/leaflet.css"]')) {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/assets/vendor/leaflet/leaflet.css';
+      document.head.appendChild(css);
+    }
+
+    const script = document.createElement('script');
+    script.src = '/assets/vendor/leaflet/leaflet.js';
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = (err) => reject(err);
+    document.body.appendChild(script);
+  });
+
+  return leafletLoadPromise;
+}
+
 function initPalisadyMap() {
   const mapEl = document.getElementById('palisady-map');
-  if (!mapEl || typeof window.L === 'undefined') return;
+  if (!mapEl || mapEl.dataset.mapInitialized === 'true' || typeof window.L === 'undefined') return;
+  mapEl.dataset.mapInitialized = 'true';
 
   const palisadyCoords = [48.14865, 17.10185];
   // Offset map center slightly west on desktop so the Palisády 23 pin sits cleanly in the right half of the fullscreen map
@@ -895,6 +914,34 @@ function initPalisadyMap() {
   });
 
   L.marker(palisadyCoords, { icon: pinIcon }).addTo(map);
+}
+
+function observePalisadyMap() {
+  const section = document.getElementById('kde-nas-najdes');
+  if (!section) return;
+
+  const triggerLoad = () => {
+    loadLeafletAssets()
+      .then(() => initPalisadyMap())
+      .catch(() => {});
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    triggerLoad();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        triggerLoad();
+      }
+    },
+    { rootMargin: '600px 0px' }
+  );
+
+  observer.observe(section);
 }
 
 /**
@@ -945,5 +992,5 @@ function installBookioModalBridge() {
 document.addEventListener('DOMContentLoaded', () => {
   installBookioModalBridge();
   initGsapMoments();
-  initPalisadyMap();
+  observePalisadyMap();
 });

@@ -1,3 +1,54 @@
+/* Self-Hosted Subsetted Fonts (latin + latin-ext Slovak diacritics) */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 100% 115%;
+  font-display: swap;
+  src: url('/assets/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 100% 115%;
+  font-display: swap;
+  src: url('/assets/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   /* Core Surfaces */
   --bg-primary: #171615;
@@ -223,18 +274,18 @@ address {
 .muted {
   color: var(--text-secondary);
 }
-/* Global Soft Architectural Grain Overlay */
+/* Global Soft Architectural Grain Overlay (Pre-baked static tile avoids runtime SVG feTurbulence CPU) */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.42;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("/assets/img/grain.png");
   background-repeat: repeat;
-  background-size: 220px 220px;
+  background-size: 128px 128px;
 }
 .wrap {
   position: relative;
@@ -247,8 +298,8 @@ body::after {
   width: 100%;
   border-bottom: 1px solid var(--border-grid);
   background-color: var(--bg-primary);
-  background-image: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(214, 201, 202, 0.04) 0%, transparent 75%), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 180px 180px;
+  background-image: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(214, 201, 202, 0.04) 0%, transparent 75%), url("/assets/img/grain.png");
+  background-size: 100% 100%, 128px 128px;
   color: var(--text-primary);
   padding-block: var(--s-9);
   /* Pantone PMS 7632 C (#D6C9CA) Purplish Section (02 Pricing) */
@@ -258,8 +309,8 @@ body::after {
 }
 .section--mauve {
   background-color: var(--bg-mauve);
-  background-image: radial-gradient(ellipse 85% 65% at 25% 10%, rgba(255, 255, 255, 0.24) 0%, transparent 70%), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 180px 180px;
+  background-image: radial-gradient(ellipse 85% 65% at 25% 10%, rgba(255, 255, 255, 0.24) 0%, transparent 70%), url("/assets/img/grain.png");
+  background-size: 100% 100%, 128px 128px;
   color: var(--text-inverse);
   border-bottom-color: var(--border-mauve);
 }
@@ -269,8 +320,8 @@ body::after {
 .section--white {
   overflow: hidden;
   background-color: var(--bg-white);
-  background-image: radial-gradient(ellipse 85% 65% at 75% 10%, rgba(214, 201, 202, 0.22) 0%, transparent 70%), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 180px 180px;
+  background-image: radial-gradient(ellipse 85% 65% at 75% 10%, rgba(214, 201, 202, 0.22) 0%, transparent 70%), url("/assets/img/grain.png");
+  background-size: 100% 100%, 128px 128px;
   color: var(--text-inverse);
   border-bottom-color: var(--border-white);
   /* Barely visible seamless MH monogram line-pattern where inter-logo gap == internal block gap (14 units on 420x337 -> tile 434x351) */
@@ -286,7 +337,6 @@ body::after {
   background-repeat: repeat;
   background-size: 74px 60px;
   background-position: 0 var(--pattern-y, 0px);
-  will-change: transform;
 }
 .section--white .section-label,
 .section--white .muted {
@@ -294,13 +344,13 @@ body::after {
 }
 .section--reviews {
   background-color: var(--bg-reviews);
-  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(214, 201, 202, 0.05) 0%, transparent 75%), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 180px 180px;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(214, 201, 202, 0.05) 0%, transparent 75%), url("/assets/img/grain.png");
+  background-size: 100% 100%, 128px 128px;
 }
 .section--dark {
   background-color: var(--bg-dark);
-  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(214, 201, 202, 0.035) 0%, transparent 75%), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 180px 180px;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(214, 201, 202, 0.035) 0%, transparent 75%), url("/assets/img/grain.png");
+  background-size: 100% 100%, 128px 128px;
   border-bottom-color: var(--border-dark);
 }
 /* 12-Column Swiss Grid */
@@ -980,6 +1030,18 @@ button.photo-trigger:focus-visible .photo-frame img {
   background-color: var(--text-inverse);
 }
 /* 00 — FOGGY BARBERSHOP MIRROR HERO SECTION (#top) */
+@keyframes mh-hero-enter {
+  from {
+    opacity: 0.01;
+    filter: blur(18px);
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
 .hero {
   position: relative;
   overflow: hidden;
@@ -998,6 +1060,7 @@ button.photo-trigger:focus-visible .photo-frame img {
   /* Page 7 Stacked MH Monogram + MAJSTER HOLIČ Wordmark Lockup */
   /* Barely visible mirror camera trigger at bottom of hero */
   /* Minimalist SK / EN Language Switcher in Top-Right of Hero */
+  /* Pure CSS hero blur-to-sharp entrance (starts immediately at FCP without waiting for deferred JS) */
 }
 .hero__mirror {
   position: absolute;
@@ -1141,6 +1204,26 @@ button.photo-trigger:focus-visible .photo-frame img {
   background-color: var(--accent-mauve);
   font-weight: 500;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero [data-hero-enter] {
+    animation: mh-hero-enter 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero__meta[data-hero-enter] {
+    animation-delay: 0.02s;
+  }
+  .hero__lang[data-hero-enter] {
+    animation-delay: 0.05s;
+  }
+  .hero__brand[data-hero-enter] {
+    animation-delay: 0.1s;
+  }
+  .hero__lead[data-hero-enter] {
+    animation-delay: 0.2s;
+  }
+  .hero .btn-row[data-hero-enter] {
+    animation-delay: 0.3s;
+  }
+}
 /* 01 — O MNE SECTION (DESKTOP: CUTOUT LEFT + STORY RIGHT | MOBILE: STORY FIRST + CUTOUT UNDERNEATH) */
 .about {
   padding-bottom: 0;
@@ -1277,19 +1360,27 @@ button.photo-trigger:focus-visible .photo-frame img {
   border-top: 1px solid var(--border-mauve);
 }
 .pricing__row {
+  border-bottom: 1px solid var(--border-mauve);
+  transition: border-color 0.2s ease;
+}
+.pricing__row-btn {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
   padding: 24px 0;
-  border-bottom: 1px solid var(--border-mauve);
+  text-align: left;
   cursor: pointer;
-  transition: padding-left 0.2s ease, border-color 0.2s ease;
+  transition: padding-left 0.2s ease;
 }
 .pricing__row:hover,
 .pricing__row.is-active {
-  padding-left: 14px;
   border-bottom-color: var(--text-inverse);
+}
+.pricing__row:hover .pricing__row-btn,
+.pricing__row.is-active .pricing__row-btn {
+  padding-left: 14px;
 }
 .pricing__row:hover .pricing__row-title,
 .pricing__row.is-active .pricing__row-title {
@@ -1302,6 +1393,18 @@ button.photo-trigger:focus-visible .photo-frame img {
 }
 .pricing__row:hover .pricing__row-arrow,
 .pricing__row.is-active .pricing__row-arrow {
+  color: var(--text-inverse);
+  border-color: var(--text-inverse);
+  transform: translateX(4px);
+}
+.pricing__row-btn:focus-visible {
+  padding-left: 14px;
+}
+.pricing__row-btn:focus-visible .pricing__row-title,
+.pricing__row-btn:focus-visible .pricing__row-price {
+  color: var(--text-inverse);
+}
+.pricing__row-btn:focus-visible .pricing__row-arrow {
   color: var(--text-inverse);
   border-color: var(--text-inverse);
   transform: translateX(4px);
