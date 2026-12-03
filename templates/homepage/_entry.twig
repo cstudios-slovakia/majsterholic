@@ -240,7 +240,7 @@
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Compiled & Minified Stylesheet (Self-Hosted Fonts; Leaflet CSS loads lazily near #kde-nas-najdes) -->
-  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261202">
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261203">
 
   <!-- Hydrate Alpine.js with Craft CMS Matrix & Gallery Data -->
   <script>
@@ -287,7 +287,7 @@
     : '25 € - 45 €'
   %}
   {% set rasterLogoUrl = siteUrl('assets/img/logo-mh-badge.png', [], null, skSite ? skSite.id : null) %}
-  {% set cutoutImgUrl = siteUrl('assets/img/kuco-cutout.webp', [], null, skSite ? skSite.id : null) %}
+  {% set cutoutImgUrl = siteUrl('assets/img/kuco-portrait.webp', [], null, skSite ? skSite.id : null) %}
   {% set heroStudioUrl = siteUrl('assets/img/hero-studio.webp', [], null, skSite ? skSite.id : null) %}
   <script type="application/ld+json">
   {
@@ -616,19 +616,21 @@
     <section class="section about" id="o-mne" aria-labelledby="about-heading">
       <div class="wrap">
         <div class="swiss-grid about__grid">
-          <!-- Desktop Left (5 cols) / Mobile Underneath: Kuco Cutout Portrait -->
+          <!-- Desktop Left (5 cols) / Mobile Underneath: Kuco Beveled Portrait -->
           <div class="span-5 span-md-12 about__cutout-col">
-            <img
-              class="about__cutout-img"
-              src="/assets/img/kuco-cutout.webp?v=20261203"
-              srcset="/assets/img/kuco-cutout-480.webp?v=20261203 480w, /assets/img/kuco-cutout.webp?v=20261203 848w"
-              sizes="(max-width: 1023px) min(92vw, 460px), 460px"
-              :alt="t.aboutPortraitAlt"
-              alt="{{ currentLang == 'en' ? 'Jakub Kucek (Kuco) — founder of Majster Holič barbershop' : 'Jakub Kucek (Kuco) — zakladateľ barbershopu Majster Holič' }}"
-              width="848"
-              height="1264"
-              loading="lazy"
-            >
+            <div class="about__photo-frame">
+              <img
+                class="about__cutout-img"
+                src="/assets/img/kuco-portrait.webp?v=20261203"
+                srcset="/assets/img/kuco-portrait-480.webp?v=20261203 480w, /assets/img/kuco-portrait.webp?v=20261203 680w"
+                sizes="(max-width: 1023px) min(92vw, 460px), 460px"
+                :alt="t.aboutPortraitAlt"
+                alt="{{ currentLang == 'en' ? 'Jakub Kucek (Kuco) — founder of Majster Holič barbershop' : 'Jakub Kucek (Kuco) — zakladateľ barbershopu Majster Holič' }}"
+                width="680"
+                height="1024"
+                loading="lazy"
+              >
+            </div>
           </div>
 
           <!-- Desktop Right (7 cols) / Mobile First: Quote + CKEditor Narrative + Bottom Signature -->

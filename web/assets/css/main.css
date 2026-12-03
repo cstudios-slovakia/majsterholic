@@ -1224,23 +1224,21 @@ button.photo-trigger:focus-visible .photo-frame img {
     animation-delay: 0.3s;
   }
 }
-/* 01 — O MNE SECTION (DESKTOP: CUTOUT LEFT + STORY RIGHT | MOBILE: STORY FIRST + CUTOUT UNDERNEATH) */
+/* 01 — O MNE SECTION (DESKTOP: BEVELED PORTRAIT LEFT + STORY RIGHT | MOBILE: STORY FIRST + PORTRAIT UNDERNEATH) */
 .about {
-  padding-bottom: 0;
   overflow: hidden;
   /* CKEditor Ready Minimalist Prose */
   /* Bottom Signature for Jakub "Kuco" Kucek + Circular MH Brand Seal (Page 4) */
 }
 .about__grid {
-  align-items: end;
+  align-items: center;
 }
 .about__cutout-col {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding-top: var(--s-5);
-  /* Subtle Pantone #D6C9CA studio backlight behind the transparent cutout */
+  /* Subtle Pantone #D6C9CA studio backlight behind the beveled portrait */
 }
 @media (max-width: 1023px) {
   .about__cutout-col {
@@ -1253,26 +1251,32 @@ button.photo-trigger:focus-visible .photo-frame img {
   position: absolute;
   width: 84%;
   aspect-ratio: 1 / 1;
-  bottom: 8%;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(214, 201, 202, 0.14) 0%, rgba(214, 201, 202, 0.04) 45%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
-.about__cutout-img {
+.about__photo-frame {
   position: relative;
   z-index: 1;
   width: min(100%, 460px);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(214, 201, 202, 0.34) 0%, rgba(45, 42, 43, 0.85) 50%, rgba(214, 201, 202, 0.18) 100%);
+  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.6));
+}
+.about__cutout-img {
+  width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.65));
+  clip-path: polygon(19px 0, calc(100% - 19px) 0, 100% 19px, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px), 0 19px);
 }
 .about__story-col {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-bottom: var(--s-9);
   padding-left: var(--s-6);
 }
 @media (max-width: 1023px) {
